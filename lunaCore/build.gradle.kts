@@ -35,10 +35,10 @@ dependencies {
     api("androidx.compose.material3:material3")
     api("androidx.compose.material:material-icons-extended")
     api("androidx.activity:activity-compose:1.9.0")
-    api("androidx.core:core-ktx:1.17.0")
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    api("androidx.core:core-ktx:1.20.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     api("io.coil-kt:coil-compose:2.7.0")
     api("androidx.webkit:webkit:1.11.0")
     api("io.github.webrtc-sdk:android:150.7871.10")
-    api("com.google.zxing:core:3.5.3")
+    api("com.google.zxing:core:3.5.4")
 }
