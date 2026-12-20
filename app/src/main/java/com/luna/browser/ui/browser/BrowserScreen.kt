@@ -104,6 +104,7 @@ import com.luna.browser.browser.ErrorKind
 import com.luna.browser.browser.PageError
 import com.luna.browser.browser.VideoRules
 import com.luna.browser.data.K
+import com.luna.browser.ui.theme.Dim
 import com.luna.browser.data.SiteOverride
 import com.luna.browser.data.SiteSettings
 import com.luna.browser.data.hostOf
@@ -575,6 +576,13 @@ private fun fmt(sec: Double): String {
 @Composable
 private fun BoxScope.VideoOverlay(b: BrowserController) {
     val v = b.video
+    if (b.showVideoStats && b.controlsVisible && v != null && v.width > 0 && v.height > 0) {
+        val dropped = if (v.frames > 0 && v.dropped in 0..v.frames)
+            "  ·  " + stringResource(R.string.tm_drop, v.dropped, v.frames) else ""
+        Txt("${v.width} × ${v.height}" + dropped, T.body,
+            Modifier.align(Alignment.TopStart).padding(horizontal = Dim.SafeH, vertical = Dim.SafeV)
+                .background(Color(0xCF101420), RoundedCornerShape(16.dp)).padding(12.dp))
+    }
     // Buffering — unobtrusive spinner in the corner, with a text label (not colour only).
     if (v != null && v.buffering && !v.failed) {
         Row(

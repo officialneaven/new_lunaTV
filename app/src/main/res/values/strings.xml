@@ -464,4 +464,27 @@
     <string name="hand_sent">Sent to phone</string>
     <string name="hand_pair">Open the mobile browser and pair using the QR code</string>
     <string name="hand_unavailable">Open a regular web tab outside Guest mode</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Performance, memory and TV apps</string>
+    <string name="tm_ram">Available RAM</string>
+    <string name="tm_live">Live tabs / total</string>
+    <string name="tm_auto">Automatic</string>
+    <string name="tm_speed">Performance</string>
+    <string name="tm_cinema">Cinema</string>
+    <string name="tm_eco">Eco</string>
+    <string name="tm_auto_d">Adjusts live tabs to available RAM. Fullscreen video gets priority.</string>
+    <string name="tm_speed_d">Keeps up to three tabs ready when memory allows. Split view keeps both pages.</string>
+    <string name="tm_cinema_d">Reserves memory for video, limits background tabs and reduces animation.</string>
+    <string name="tm_eco_d">Fewer live tabs, lighter effects and less frequent video checks.</string>
+    <string name="tm_trim">Put background tabs to sleep</string>
+    <string name="tm_confirm">Unsaved changes may be lost. Press again.</string>
+    <string name="tm_result">Background tabs put to sleep: %1$d</string>
+    <string name="tm_hw">Hardware decoding · reported limits</string>
+    <string name="tm_apps">TV apps</string>
+    <string name="tm_empty">No compatible TV apps found.</string>
+    <string name="tm_failed">Could not open this app.</string>
+    <string name="tm_lost">Page interrupted. Select the tab to reload.</string>
+    <string name="tm_stats">Video statistics</string>
+    <string name="tm_stats_d">Show resolution and dropped frames with fullscreen controls when available.</string>
+    <string name="tm_drop">Dropped %1$d / %2$d</string>
 </resources>

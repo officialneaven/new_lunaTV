@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+- Luna TV Manager 4 adds an optimized personal build, a remote-friendly dashboard with TV app shortcuts, memory-aware tab suspension, four performance modes, video frame statistics and recovery after renderer loss.
+- Luna Mobile 2.3 adjusts WebRTC output under sustained encoder or bandwidth pressure. Task Manager reuses one short-lived TLS connection for validation, a confirmed stop and the follow-up check.
+
 - Luna Mobile 2.2 keeps AirMouse connected across apps, adds an optional floating pad and an on-demand TV task list, and reduces idle sensor and network activity. Personal Web Cast 3 lets the connected phone start Cast without scanning a QR code.
 
 - Luna Mobile 2.1 adds a personal AirMouse preview on Android 10+. Pair directly with a TV over Wireless debugging, then use touch, two-finger scroll, or wrist movement. The TV needs the Android HID tool and UHID support. End-to-end testing on the Find N5 is pending.

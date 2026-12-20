@@ -76,7 +76,7 @@
     <string name="air_confirm">Остановить приложение на ТВ? Воспроизведение и передача файлов прервутся. Несохранённые изменения могут быть потеряны.</string>
     <string name="air_stopped">Остановлено на ТВ.</string>
     <string name="air_cast">Использовать ТВ AirMouse</string>
-    <string name="air_cast_error">Подключите AirMouse, откройте Luna Web Cast 3 на ТВ и включите пульт с телефона. Можно также сканировать QR.</string>
+    <string name="air_cast_error">Подключите AirMouse, откройте Luna TV Manager на ТВ и включите пульт с телефона. Можно также сканировать QR.</string>
     <string name="air_background">Назад сохраняет связь. Красная кнопка отключает.</string>
     <string name="air_retrying">Повторное подключение…</string>
 </resources>

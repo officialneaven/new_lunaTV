@@ -100,11 +100,23 @@ internal class TvTools(private val tv: TvEndpoint, private val pin: String, priv
     }
     suspend fun tasks() = TvTasks.parse(request(TvOperation.inspect))
     suspend fun stop(task: TvTask): List<TvTask> {
-        val fresh = tasks().firstOrNull { it.pkg == task.pkg && it.installed == task.installed }
-            ?: return tasks()
-        check(request(TvOperation.stop(fresh)) == "STOPPED")
-        delay(450)
-        return tasks()
+        // One TLS handshake per confirmation. Never replay a stop after a transport error.
+        check(valid())
+        return withContext(Dispatchers.IO) {
+            Socket().tvSession(tv,pin) { wire, _ ->
+                suspend fun run(op: TvOperation): String {
+                    currentCoroutineContext().ensureActive()
+                    check(valid())
+                    return wire.query(op)
+                }
+                val before = TvTasks.parse(run(TvOperation.inspect))
+                val fresh = before.firstOrNull { it.pkg == task.pkg && it.installed == task.installed }
+                    ?: return@tvSession before
+                check(run(TvOperation.stop(fresh)) == "STOPPED")
+                delay(650)
+                TvTasks.parse(run(TvOperation.inspect))
+            }
+        }.also { check(valid()) }
     }
     suspend fun ticket(): String {
         val response = request(TvOperation.cast)

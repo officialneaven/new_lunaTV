@@ -451,4 +451,27 @@
     <string name="hand_sent">Отправлено на телефон</string>
     <string name="hand_pair">Откройте мобильный браузер и отсканируйте QR-код</string>
     <string name="hand_unavailable">Откройте обычную вкладку вне гостевого режима</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Производительность, память и приложения ТВ</string>
+    <string name="tm_ram">Доступно ОЗУ</string>
+    <string name="tm_live">Активные вкладки / всего</string>
+    <string name="tm_auto">Авто</string>
+    <string name="tm_speed">Быстрый</string>
+    <string name="tm_cinema">Кино</string>
+    <string name="tm_eco">Экономия</string>
+    <string name="tm_auto_d">Число вкладок зависит от ОЗУ. Приоритет у полноэкранного видео.</string>
+    <string name="tm_speed_d">До трёх вкладок при наличии памяти. Обе страницы в разделённом режиме сохраняются.</string>
+    <string name="tm_cinema_d">Больше памяти для видео, меньше фоновых вкладок и анимации.</string>
+    <string name="tm_eco_d">Меньше вкладок, эффектов и проверок видео.</string>
+    <string name="tm_trim">Приостановить фоновые вкладки</string>
+    <string name="tm_confirm">Возможна потеря несохранённых данных. Нажмите ещё раз.</string>
+    <string name="tm_result">Приостановлено вкладок: %1$d</string>
+    <string name="tm_hw">Аппаратное декодирование · заявленные пределы</string>
+    <string name="tm_apps">Приложения ТВ</string>
+    <string name="tm_empty">Нет подходящих приложений ТВ.</string>
+    <string name="tm_failed">Не удалось открыть приложение.</string>
+    <string name="tm_lost">Страница прервана. Выберите вкладку для перезагрузки.</string>
+    <string name="tm_stats">Статистика видео</string>
+    <string name="tm_stats_d">Показывать разрешение и пропуски кадров в полноэкранном меню при наличии данных.</string>
+    <string name="tm_drop">Пропущено %1$d / %2$d</string>
 </resources>

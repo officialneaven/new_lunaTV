@@ -69,6 +69,21 @@ class MouseInputTest {
         assertTrue(stream.endsWith(MouseInput.click))
     }
 
+    @Test fun threeIsolatedQueriesOnOneTransport() {
+        val packets = ByteArrayOutputStream()
+        for (i in 1..3) {
+            packets.write(frame("OKAY",i+5,i))
+            packets.write(frame("WRTE",i+5,i,"result$i"))
+            packets.write(frame("CLSE",i+5,i))
+        }
+        val out = ByteArrayOutputStream()
+        val wire = MouseWire(packets.toByteArray().inputStream(),out)
+        for (i in 1..3) assertEquals("result$i",wire.query(TvOperation.inspect))
+        assertTrue(runCatching { wire.register() }.isFailure)
+        assertTrue(runCatching { wire.query(TvOperation.inspect) }.isFailure)
+        assertEquals(3,Regex("CLSE").findAll(out.toString("ISO-8859-1")).count())
+    }
+
     @Test fun refusePlaintextAndClosedStream() {
         for (tag in listOf("CNXN","AUTH","CLSE")) {
             val out=ByteArrayOutputStream()

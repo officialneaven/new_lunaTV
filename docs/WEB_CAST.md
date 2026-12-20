@@ -1,6 +1,16 @@
 # Web Cast
 
-## AirMouse for Luna Mobile 2.2
+## Luna TV Manager 4
+
+Build the personal TV APK with `:app:assembleManager` and the phone with `:sender:assembleLocal`. Both keep the local signing identity and disable Android app debugging. The TV variant keeps the Web Cast 3 application ID and the restricted AirMouse ticket provider. Preserve the original signing key when installing an upgrade.
+
+Select the Luna logo on Home or open Settings → General → Luna TV Manager. The panel shows available system RAM, live WebViews, advertised hardware decoder limits and shortcuts to launchable TV apps. Decoder values describe supported size and frame-rate pairs. A dash means unverified. Actual playback may differ. Opening another app ends a live Web Cast. The AirMouse service on the phone uses a separate connection.
+
+Automatic adjusts the tab budget with available memory. Performance can retain three live tabs. Cinema prioritizes video. Eco limits animation and checks fullscreen playback less often. Split view protects both panes. The sleep action asks for confirmation and only releases eligible background WebViews in Luna. Dynamic pages and unfinished forms may lose changes. Reopen suspended pages from Tabs. A renderer failure returns the user to Tabs for manual recovery.
+
+Settings → Video → Video statistics adds resolution and dropped frames to the fullscreen controls when the player reports them. Live screen sharing checks sender pressure every five seconds. Two consecutive CPU or bandwidth limitations reduce the output cap by one step. Six unrestricted samples raise it again. The caps are 1440, 1200 and 960 pixels on the long edge at up to 30, 24 and 18 fps respectively. Missing measurements keep the current setting.
+
+## AirMouse for Luna Mobile 2.3
 
 Install the local Android phone build over 2.0 using the same signing key. Tap the mouse next to Cast on Home, or choose AirMouse from the menu. This separate flow on Android 10+ needs a TV supporting Wireless debugging and UHID. It works independently of the TV browser. Do not pair a shared or untrusted TV. ADB authorization is much broader than mouse input.
 
@@ -15,7 +25,7 @@ The grid opens TV Task Manager for the primary TV user. It lists eligible runnin
 
 To reuse AirMouse pairing, update the personal TV APK to Web Cast 3. Keep Luna open and unlocked on the TV with Phone remote enabled. With AirMouse connected, choose the AirMouse TV in Cast on the phone. The TV issues a single-use ticket valid for 15 seconds via its shell-only provider. The original QR and PIN methods remain available. The browser still uses local HTTP. Use a trusted network.
 
-Use the locally built **Luna · Web Cast** TV app with the mint CAST banner. Its data and signing identity are separate from the release browser. Keep it in the foreground. Use only on trusted Wi-Fi.
+Use the locally built **Luna TV Manager** TV app (previously **Luna · Web Cast**). Its data and signing identity are separate from the release browser. Keep it in the foreground. Use only on trusted Wi-Fi.
 
 ## Send from Android
 

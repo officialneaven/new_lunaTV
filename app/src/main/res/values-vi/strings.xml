@@ -439,4 +439,27 @@
     <string name="hand_sent">Đã gửi sang điện thoại</string>
     <string name="hand_pair">Mở trình duyệt điện thoại và ghép nối bằng QR</string>
     <string name="hand_unavailable">Mở tab thường trong hồ sơ cá nhân</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Hiệu năng, bộ nhớ và ứng dụng TV</string>
+    <string name="tm_ram">RAM khả dụng</string>
+    <string name="tm_live">Tab đang hoạt động / tổng</string>
+    <string name="tm_auto">Tự động</string>
+    <string name="tm_speed">Hiệu năng</string>
+    <string name="tm_cinema">Xem phim</string>
+    <string name="tm_eco">Tiết kiệm</string>
+    <string name="tm_auto_d">Điều chỉnh số tab theo RAM khả dụng. Ưu tiên video toàn màn hình.</string>
+    <string name="tm_speed_d">Giữ tối đa ba tab khi đủ RAM. Chia đôi vẫn giữ cả hai trang.</string>
+    <string name="tm_cinema_d">Ưu tiên bộ nhớ cho video, hạn chế tab nền và giảm hiệu ứng.</string>
+    <string name="tm_eco_d">Giảm số tab hoạt động, hiệu ứng và tần suất kiểm tra video.</string>
+    <string name="tm_trim">Cho tab nền ngủ</string>
+    <string name="tm_confirm">Có thể mất dữ liệu chưa lưu. Nhấn lần nữa.</string>
+    <string name="tm_result">Số tab nền đã cho ngủ: %1$d</string>
+    <string name="tm_hw">Giải mã phần cứng · mức TV công bố</string>
+    <string name="tm_apps">Ứng dụng TV</string>
+    <string name="tm_empty">Không tìm thấy ứng dụng TV phù hợp.</string>
+    <string name="tm_failed">Không mở được ứng dụng này.</string>
+    <string name="tm_lost">Trang bị gián đoạn. Chọn tab để tải lại.</string>
+    <string name="tm_stats">Thống kê video</string>
+    <string name="tm_stats_d">Hiện độ phân giải và số khung bị bỏ trên thanh điều khiển toàn màn hình khi có dữ liệu.</string>
+    <string name="tm_drop">Bỏ %1$d / %2$d khung</string>
 </resources>

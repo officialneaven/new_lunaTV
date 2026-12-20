@@ -76,7 +76,7 @@
     <string name="air_confirm">强行停止电视上的应用？播放和文件传输将中断，未保存的更改可能丢失。</string>
     <string name="air_stopped">已在电视上停止。</string>
     <string name="air_cast">使用 AirMouse 的电视</string>
-    <string name="air_cast_error">连接 AirMouse，在电视上打开 Luna Web Cast 3 并启用手机遥控。也可扫描二维码。</string>
+    <string name="air_cast_error">连接 AirMouse，在电视上打开 Luna TV Manager 并启用手机遥控。也可扫描二维码。</string>
     <string name="air_background">返回将保持连接。点击红色按钮断开。</string>
     <string name="air_retrying">正在重新连接电视…</string>
 </resources>

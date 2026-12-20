@@ -23,12 +23,11 @@ object TabPolicy {
      */
     fun victim(live: List<LiveTab>, target: Int, current: Int, maxLive: Int): Int? = victim(live, target, setOf(current), maxLive)
 
-    /** As above, but none of the tabs in [keep] (the ones on screen: both halves of a split screen) is frozen while another can be. */
+    /** If all live pages are protected, defer eviction until after the transition. */
     fun victim(live: List<LiveTab>, target: Int, keep: Set<Int>, maxLive: Int): Int? {
         val others = live.filter { it.index != target }
         if (others.size < maxLive) return null
         return others.filter { it.index !in keep }.minByOrNull { it.lastUsed }?.index
-            ?: others.minByOrNull { it.lastUsed }?.index
     }
 
     /** The tab to show next to [current] in a split screen: the most recently used other tab that has a page, or null. */

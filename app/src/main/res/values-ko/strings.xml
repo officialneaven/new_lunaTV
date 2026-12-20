@@ -439,4 +439,27 @@
     <string name="hand_sent">휴대폰에 보냈습니다</string>
     <string name="hand_pair">휴대폰 브라우저에서 QR 코드를 스캔하세요</string>
     <string name="hand_unavailable">게스트 모드가 아닌 일반 탭을 여세요</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">성능, 메모리 및 TV 앱</string>
+    <string name="tm_ram">사용 가능한 RAM</string>
+    <string name="tm_live">활성 탭 / 전체</string>
+    <string name="tm_auto">자동</string>
+    <string name="tm_speed">성능</string>
+    <string name="tm_cinema">영화</string>
+    <string name="tm_eco">절약</string>
+    <string name="tm_auto_d">RAM에 따라 탭 수를 조정하고 전체 화면 동영상을 우선합니다.</string>
+    <string name="tm_speed_d">메모리가 충분하면 최대 3개 탭을 유지합니다. 분할 화면에서는 두 페이지 모두 유지합니다.</string>
+    <string name="tm_cinema_d">동영상용 메모리를 확보하고 백그라운드 탭과 애니메이션을 줄입니다.</string>
+    <string name="tm_eco_d">활성 탭과 효과를 줄이고 동영상을 덜 자주 확인합니다.</string>
+    <string name="tm_trim">백그라운드 탭 절전</string>
+    <string name="tm_confirm">저장하지 않은 변경 사항이 사라질 수 있습니다. 다시 누르세요.</string>
+    <string name="tm_result">절전 탭 수: %1$d</string>
+    <string name="tm_hw">하드웨어 디코딩 · 기기 표시 한도</string>
+    <string name="tm_apps">TV 앱</string>
+    <string name="tm_empty">호환되는 TV 앱이 없습니다.</string>
+    <string name="tm_failed">앱을 열 수 없습니다.</string>
+    <string name="tm_lost">페이지가 중단되었습니다. 탭을 선택하여 새로고침하세요.</string>
+    <string name="tm_stats">동영상 통계</string>
+    <string name="tm_stats_d">사용 가능한 경우 전체 화면 컨트롤에 해상도와 누락된 프레임을 표시합니다.</string>
+    <string name="tm_drop">누락 %1$d / %2$d</string>
 </resources>

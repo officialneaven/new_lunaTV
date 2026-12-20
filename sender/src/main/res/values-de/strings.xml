@@ -76,7 +76,7 @@
     <string name="air_confirm">Beenden auf dem TV erzwingen? Wiedergabe und Übertragungen werden gestoppt. Ungesicherte Änderungen können verloren gehen.</string>
     <string name="air_stopped">Auf dem TV beendet.</string>
     <string name="air_cast">AirMouse-TV verwenden</string>
-    <string name="air_cast_error">AirMouse verbinden, Luna Web Cast 3 am TV öffnen und Handy-Fernbedienung aktivieren. QR ist weiterhin verfügbar.</string>
+    <string name="air_cast_error">AirMouse verbinden, Luna TV Manager am TV öffnen und Handy-Fernbedienung aktivieren. QR ist weiterhin verfügbar.</string>
     <string name="air_background">Zurück bleibt verbunden. Zum Trennen rote Taste drücken.</string>
     <string name="air_retrying">TV wird erneut verbunden…</string>
 </resources>

@@ -443,4 +443,27 @@
     <string name="hand_sent">Enviado al móvil</string>
     <string name="hand_pair">Abre el navegador móvil y escanea el código QR</string>
     <string name="hand_unavailable">Abre una pestaña normal fuera del modo invitado</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Rendimiento, memoria y apps de TV</string>
+    <string name="tm_ram">RAM disponible</string>
+    <string name="tm_live">Pestañas activas / total</string>
+    <string name="tm_auto">Automático</string>
+    <string name="tm_speed">Rendimiento</string>
+    <string name="tm_cinema">Cine</string>
+    <string name="tm_eco">Ahorro</string>
+    <string name="tm_auto_d">Ajusta las pestañas según la RAM y prioriza el vídeo a pantalla completa.</string>
+    <string name="tm_speed_d">Hasta tres pestañas si hay RAM. La vista dividida conserva ambas páginas.</string>
+    <string name="tm_cinema_d">Reserva memoria para vídeo y reduce las pestañas de fondo y las animaciones.</string>
+    <string name="tm_eco_d">Menos pestañas activas, efectos y comprobaciones de vídeo.</string>
+    <string name="tm_trim">Suspender pestañas de fondo</string>
+    <string name="tm_confirm">Puedes perder cambios sin guardar. Pulsa otra vez.</string>
+    <string name="tm_result">Pestañas suspendidas: %1$d</string>
+    <string name="tm_hw">Decodificación por hardware · límites declarados</string>
+    <string name="tm_apps">Apps de TV</string>
+    <string name="tm_empty">No hay apps de TV compatibles.</string>
+    <string name="tm_failed">No se pudo abrir la app.</string>
+    <string name="tm_lost">Página interrumpida. Elige la pestaña para recargar.</string>
+    <string name="tm_stats">Estadísticas de vídeo</string>
+    <string name="tm_stats_d">Muestra la resolución y los fotogramas perdidos con los controles a pantalla completa si hay datos.</string>
+    <string name="tm_drop">Perdidos %1$d / %2$d</string>
 </resources>

@@ -443,4 +443,27 @@
     <string name="hand_sent">Enviado ao celular</string>
     <string name="hand_pair">Abra o navegador móvel e leia o código QR</string>
     <string name="hand_unavailable">Abra uma aba normal fora do modo visitante</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Desempenho, memória e apps de TV</string>
+    <string name="tm_ram">RAM disponível</string>
+    <string name="tm_live">Abas ativas / total</string>
+    <string name="tm_auto">Automático</string>
+    <string name="tm_speed">Desempenho</string>
+    <string name="tm_cinema">Cinema</string>
+    <string name="tm_eco">Economia</string>
+    <string name="tm_auto_d">Ajusta as abas à RAM disponível e prioriza vídeos em tela cheia.</string>
+    <string name="tm_speed_d">Até três abas se houver RAM. A tela dividida mantém as duas páginas.</string>
+    <string name="tm_cinema_d">Reserva memória para vídeo e reduz abas em segundo plano e animações.</string>
+    <string name="tm_eco_d">Menos abas ativas, efeitos e verificações de vídeo.</string>
+    <string name="tm_trim">Suspender abas em segundo plano</string>
+    <string name="tm_confirm">Alterações não salvas podem ser perdidas. Pressione de novo.</string>
+    <string name="tm_result">Abas suspensas: %1$d</string>
+    <string name="tm_hw">Decodificação por hardware · limites declarados</string>
+    <string name="tm_apps">Apps de TV</string>
+    <string name="tm_empty">Nenhum app de TV compatível.</string>
+    <string name="tm_failed">Não foi possível abrir o app.</string>
+    <string name="tm_lost">Página interrompida. Selecione a aba para recarregar.</string>
+    <string name="tm_stats">Estatísticas do vídeo</string>
+    <string name="tm_stats_d">Mostra resolução e quadros perdidos com os controles de tela cheia se disponíveis.</string>
+    <string name="tm_drop">Perdidos %1$d / %2$d</string>
 </resources>

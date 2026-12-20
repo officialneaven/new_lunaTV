@@ -443,4 +443,27 @@
     <string name="hand_sent">Envoyé au mobile</string>
     <string name="hand_pair">Ouvrez le navigateur mobile et scannez le QR code</string>
     <string name="hand_unavailable">Ouvrez un onglet normal hors du mode invité</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Performances, mémoire et applis TV</string>
+    <string name="tm_ram">RAM disponible</string>
+    <string name="tm_live">Onglets actifs / total</string>
+    <string name="tm_auto">Automatique</string>
+    <string name="tm_speed">Performance</string>
+    <string name="tm_cinema">Cinéma</string>
+    <string name="tm_eco">Économie</string>
+    <string name="tm_auto_d">Adapte les onglets à la RAM disponible et privilégie la vidéo plein écran.</string>
+    <string name="tm_speed_d">Jusqu’à trois onglets si possible. Les deux pages restent en mode partagé.</string>
+    <string name="tm_cinema_d">Réserve la mémoire à la vidéo et limite les onglets en arrière-plan et les animations.</string>
+    <string name="tm_eco_d">Moins d’onglets actifs, d’effets et de contrôles vidéo.</string>
+    <string name="tm_trim">Suspendre les onglets en arrière-plan</string>
+    <string name="tm_confirm">Modifications non enregistrées à risque. Appuyez encore.</string>
+    <string name="tm_result">Onglets suspendus : %1$d</string>
+    <string name="tm_hw">Décodage matériel · limites déclarées</string>
+    <string name="tm_apps">Applis TV</string>
+    <string name="tm_empty">Aucune appli TV compatible.</string>
+    <string name="tm_failed">Ouverture de l’appli impossible.</string>
+    <string name="tm_lost">Page interrompue. Sélectionnez l’onglet pour recharger.</string>
+    <string name="tm_stats">Statistiques vidéo</string>
+    <string name="tm_stats_d">Affiche la résolution et les images perdues avec les commandes en plein écran si disponibles.</string>
+    <string name="tm_drop">Images perdues %1$d / %2$d</string>
 </resources>

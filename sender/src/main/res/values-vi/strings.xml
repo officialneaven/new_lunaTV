@@ -76,7 +76,7 @@
     <string name="air_confirm">Buộc dừng ứng dụng này trên TV? Phát video và truyền tệp sẽ dừng. Thay đổi chưa lưu có thể bị mất.</string>
     <string name="air_stopped">Đã dừng trên TV.</string>
     <string name="air_cast">Dùng TV của AirMouse</string>
-    <string name="air_cast_error">Kết nối AirMouse, mở Luna Web Cast 3 trên TV và bật Điều khiển bằng điện thoại. Bạn cũng có thể quét QR.</string>
+    <string name="air_cast_error">Kết nối AirMouse, mở Luna TV Manager trên TV và bật Điều khiển bằng điện thoại. Bạn cũng có thể quét QR.</string>
     <string name="air_background">Quay lại vẫn giữ kết nối. Nhấn nút đỏ để ngắt.</string>
     <string name="air_retrying">Đang nối lại với TV…</string>
 </resources>

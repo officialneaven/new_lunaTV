@@ -443,4 +443,27 @@
     <string name="hand_sent">An Handy gesendet</string>
     <string name="hand_pair">Mobilen Browser öffnen und QR-Code scannen</string>
     <string name="hand_unavailable">Normalen Tab außerhalb des Gastmodus öffnen</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">Leistung, Speicher und TV-Apps</string>
+    <string name="tm_ram">Verfügbarer RAM</string>
+    <string name="tm_live">Aktive Tabs / gesamt</string>
+    <string name="tm_auto">Automatisch</string>
+    <string name="tm_speed">Leistung</string>
+    <string name="tm_cinema">Kino</string>
+    <string name="tm_eco">Sparmodus</string>
+    <string name="tm_auto_d">Passt die Tab-Anzahl an den RAM an. Vollbildvideos haben Vorrang.</string>
+    <string name="tm_speed_d">Hält bei genug RAM bis zu drei Tabs bereit. Beide geteilten Seiten bleiben aktiv.</string>
+    <string name="tm_cinema_d">Mehr Speicher für Videos, weniger Hintergrund-Tabs und Animationen.</string>
+    <string name="tm_eco_d">Weniger aktive Tabs, Effekte und Videoprüfungen.</string>
+    <string name="tm_trim">Hintergrund-Tabs pausieren</string>
+    <string name="tm_confirm">Ungespeicherte Daten können verloren gehen. Erneut drücken.</string>
+    <string name="tm_result">Pausierte Hintergrund-Tabs: %1$d</string>
+    <string name="tm_hw">Hardware-Decodierung · Geräteangaben</string>
+    <string name="tm_apps">TV-Apps</string>
+    <string name="tm_empty">Keine passenden TV-Apps gefunden.</string>
+    <string name="tm_failed">App konnte nicht geöffnet werden.</string>
+    <string name="tm_lost">Seite unterbrochen. Tab zum Neuladen auswählen.</string>
+    <string name="tm_stats">Videostatistik</string>
+    <string name="tm_stats_d">Auflösung und ausgelassene Bilder bei den Vollbild-Steuerelementen anzeigen, falls verfügbar.</string>
+    <string name="tm_drop">Ausgelassen %1$d / %2$d</string>
 </resources>

@@ -439,4 +439,27 @@
     <string name="hand_sent">スマホに送信しました</string>
     <string name="hand_pair">スマホのブラウザで QR コードを読み取ってください</string>
     <string name="hand_unavailable">ゲスト以外の通常タブを開いてください</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">パフォーマンス、メモリ、テレビアプリ</string>
+    <string name="tm_ram">利用可能な RAM</string>
+    <string name="tm_live">動作中のタブ / 合計</string>
+    <string name="tm_auto">自動</string>
+    <string name="tm_speed">パフォーマンス</string>
+    <string name="tm_cinema">シネマ</string>
+    <string name="tm_eco">省エネ</string>
+    <string name="tm_auto_d">空き RAM に応じてタブ数を調整し、全画面動画を優先します。</string>
+    <string name="tm_speed_d">メモリに余裕があれば最大 3 タブを維持し、分割画面では両方を保持します。</string>
+    <string name="tm_cinema_d">動画用にメモリを確保し、背面のタブとアニメーションを減らします。</string>
+    <string name="tm_eco_d">動作中のタブ、効果、動画の確認頻度を減らします。</string>
+    <string name="tm_trim">背面のタブを休止</string>
+    <string name="tm_confirm">未保存の変更が失われることがあります。もう一度押してください。</string>
+    <string name="tm_result">休止したタブ数：%1$d</string>
+    <string name="tm_hw">ハードウェアデコード · 端末の公称値</string>
+    <string name="tm_apps">テレビアプリ</string>
+    <string name="tm_empty">対応するアプリがありません。</string>
+    <string name="tm_failed">アプリを開けませんでした。</string>
+    <string name="tm_lost">ページが中断されました。タブを選んで再読み込みしてください。</string>
+    <string name="tm_stats">動画統計</string>
+    <string name="tm_stats_d">取得できる場合は全画面の操作時に解像度とドロップしたフレームを表示します。</string>
+    <string name="tm_drop">ドロップ %1$d / %2$d</string>
 </resources>

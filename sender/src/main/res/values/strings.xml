@@ -76,7 +76,7 @@
     <string name="air_confirm">Force stop this app on the TV? Playback and transfers will stop. Unsaved changes may be lost.</string>
     <string name="air_stopped">Stopped on the TV.</string>
     <string name="air_cast">Use AirMouse TV</string>
-    <string name="air_cast_error">Connect AirMouse, open Luna Web Cast 3 on the TV and enable Phone remote. You can also scan the QR.</string>
+    <string name="air_cast_error">Connect AirMouse, open Luna TV Manager on the TV and enable Phone remote. You can also scan the QR.</string>
     <string name="air_background">Back keeps the mouse connected. Use the red button to disconnect.</string>
     <string name="air_retrying">Reconnecting to the TV…</string>
 </resources>

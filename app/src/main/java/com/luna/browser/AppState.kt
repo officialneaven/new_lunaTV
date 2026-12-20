@@ -29,10 +29,11 @@ import com.luna.browser.remote.RemoteAction
 import com.luna.browser.remote.SwipeSteps
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-enum class Screen { Home, Browser, Settings, History, Favorites, Tabs, Profiles }
+enum class Screen { Home, Browser, Settings, History, Favorites, Tabs, Profiles, Manager }
 
 /** The keys the phone pad may press (anything else is refused). */
 private val REMOTE_KEYS = mapOf(
@@ -58,6 +59,23 @@ class AppState(
     private var shownBrowser: BrowserController? = null
     /** The other half of a split screen while the browser shows, else null. */
     private var shownPartner: BrowserController? = null
+
+    fun visiblePages() = listOfNotNull(shownBrowser, shownPartner).distinct()
+
+    fun rendererLost(page: BrowserController) {
+        val shown = page === shownBrowser || page === shownPartner
+        if (shownBrowser === page) shownBrowser = null
+        if (shownPartner === page) shownPartner = null
+        tabs.tabs.firstOrNull { it.controller === page }?.freeze(rendererGone = true)
+        if (shown && !locked) {
+            tabs.endSplit()
+            addressOpen = false
+            findOpen = false
+            stack.clear()
+            show(Screen.Tabs)
+            toast(R.string.tm_lost)
+        }
+    }
 
     var screen by mutableStateOf(Screen.Home)
         private set
@@ -413,6 +431,9 @@ class AppState(
         // when download + recompile would compete with the first frames.
         scope.launch {
             kotlinx.coroutines.delay(20_000)
+            if (!touch) snapshotFlow {
+                foreground && !display.active && tabs.tabs.none { it.controller?.customView != null }
+            }.first { it }
             if (ads.needsUpdate()) ads.update()
         }
         // A daily "is there a newer Luna?" check, a little after the filter lists.
@@ -496,14 +517,15 @@ class AppState(
             // Split screen: both halves play and update; the current one (entered last) gets the focus and the keys.
             tabs.partnerController()?.let { shownPartner = it; it.onEnter(focus = false) }
             val b = browser; shownBrowser = b; b.onEnter()
+            if (!touch) tabs.trim()
         }
     }
 
-    /** The tab switcher; from a page it first takes a fresh thumbnail of that page (a moment, never more than half a second). */
+    /** Bound the wait for a thumbnail. A delayed callback must not navigate away from another tab. */
     fun openTabs() {
         val b = if (screen == Screen.Browser) shownBrowser else null
         if (b == null) { navigate(Screen.Tabs); return }
-        b.captureTabThumb { if (screen == Screen.Browser) navigate(Screen.Tabs) }
+        b.captureTabThumb { if (screen == Screen.Browser && shownBrowser === b && !locked) navigate(Screen.Tabs) }
     }
 
     /** Opens a URL or search query in the browser. */

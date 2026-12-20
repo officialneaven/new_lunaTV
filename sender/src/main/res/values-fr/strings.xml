@@ -76,7 +76,7 @@
     <string name="air_confirm">Forcer l’arrêt sur la TV ? La lecture et les transferts seront interrompus. Les modifications non enregistrées peuvent être perdues.</string>
     <string name="air_stopped">Arrêtée sur la TV.</string>
     <string name="air_cast">Utiliser la TV AirMouse</string>
-    <string name="air_cast_error">Connectez AirMouse et ouvrez Luna Web Cast 3 sur la TV avec la télécommande mobile activée. Le QR reste disponible.</string>
+    <string name="air_cast_error">Connectez AirMouse et ouvrez Luna TV Manager sur la TV avec la télécommande mobile activée. Le QR reste disponible.</string>
     <string name="air_background">Retour maintient la connexion. Touchez le bouton rouge pour déconnecter.</string>
     <string name="air_retrying">Reconnexion à la TV…</string>
 </resources>

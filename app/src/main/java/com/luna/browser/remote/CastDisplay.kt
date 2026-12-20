@@ -3,13 +3,16 @@ package com.luna.browser.remote
 import android.app.Activity
 import android.app.Dialog
 import android.view.WindowManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import dev.local.cast.Link
 import org.webrtc.RendererCommon
 import org.webrtc.SurfaceViewRenderer
 
 /** A Back press or leaving the TV app immediately ends the media session. */
 class CastDisplay(private val activity: Activity) {
-    private var link: Link? = null
+    private var link by mutableStateOf<Link?>(null)
     private var panel: Dialog? = null
     private var renderer: SurfaceViewRenderer? = null
     private var waiting: ((String?) -> Unit)? = null

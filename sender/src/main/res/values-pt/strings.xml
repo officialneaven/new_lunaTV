@@ -76,7 +76,7 @@
     <string name="air_confirm">Forçar parada na TV? A reprodução e as transferências serão interrompidas. Alterações não salvas podem ser perdidas.</string>
     <string name="air_stopped">Parado na TV.</string>
     <string name="air_cast">Usar TV do AirMouse</string>
-    <string name="air_cast_error">Conecte o AirMouse, abra o Luna Web Cast 3 na TV e ative o controle pelo celular. Também pode ler o QR.</string>
+    <string name="air_cast_error">Conecte o AirMouse, abra o Luna TV Manager na TV e ative o controle pelo celular. Também pode ler o QR.</string>
     <string name="air_background">Voltar mantém a conexão. Use o botão vermelho para desconectar.</string>
     <string name="air_retrying">Reconectando à TV…</string>
 </resources>

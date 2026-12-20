@@ -10,13 +10,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.luna.browser.AppState
 import com.luna.browser.data.DeviceProfile
+import com.luna.browser.data.K
 
 /**
  * One page the viewer has open. It owns a [BrowserController] (a WebView with its pointer, video and page state)
  * only while it is "live"; a frozen tab keeps just its address and title and is loaded again when selected.
  */
 class Tab(url: String = "", title: String = "", val isPrivate: Boolean = false) {
-    var controller: BrowserController? = null
+    var controller by mutableStateOf<BrowserController?>(null)
+    private var scroll = 0
+    fun consumeScroll(): Int = scroll.also { scroll = 0 }
     var lastUsed = 0L
 
     private var savedUrl by mutableStateOf(url)
@@ -28,11 +31,12 @@ class Tab(url: String = "", title: String = "", val isPrivate: Boolean = false) 
     val isEmpty: Boolean get() = url.isBlank()
 
     /** Releases the WebView but remembers where the tab was. */
-    fun freeze() {
+    fun freeze(rendererGone: Boolean = false) {
         controller?.let {
             savedUrl = it.url.ifBlank { savedUrl }
             savedTitle = it.title.ifBlank { savedTitle }
-            it.destroy()
+            if (!rendererGone && !isPrivate && !it.reader && it.error == null) scroll = it.webView.scrollY
+            it.destroy(rendererGone)
         }
         controller = null
     }
@@ -49,7 +53,36 @@ class TabManager(private val app: AppState) {
         private set
 
     private val handler = Handler(Looper.getMainLooper())
-    private val maxLive = TabPolicy.maxLive(DeviceProfile.isLowEnd(app.activity))
+    private val lowEnd = DeviceProfile.isLowEnd(app.activity)
+    private val performance = TvPerformance(lowEnd)
+    val liveCount get() = tabs.count { it.controller != null }
+
+    private fun budget(video: Boolean = false): Int =
+        if (app.touch) TabPolicy.maxLive(lowEnd)
+        else performance.budget(app.store.str(K.TV_MODE), TvMemory.read(app.activity),
+            SystemClock.elapsedRealtime(), splitActive, video || tabs.any { it.controller?.customView != null })
+
+    /** Neither split pane nor a controller still displayed during a transition can be evicted. */
+    private fun protectedIndices(): Set<Int> = buildSet {
+        add(index)
+        partnerIndex()?.let { add(it) }
+        val visible = app.visiblePages()
+        tabs.forEachIndexed { i, t ->
+            val page = t.controller ?: return@forEachIndexed
+            if (page in visible || page.customView != null || page.speaking ||
+                (!app.touch && page.hasEditedForm)) add(i)
+        }
+    }
+
+    fun trim(force: Boolean = false, video: Boolean = false): Int {
+        if (app.touch) return 0
+        val keep = protectedIndices()
+        val limit = if (force) 1 else budget(video)
+        val victims = tabs.indices.filter { it !in keep && tabs[it].controller != null }
+            .sortedBy { tabs[it].lastUsed }.take((liveCount - limit).coerceAtLeast(0))
+        victims.forEach { tabs[it].freeze() }
+        return victims.size
+    }
 
     init {
         val (saved, cur) = TabPolicy.fromJson(app.store.readTabs())
@@ -81,17 +114,21 @@ class TabManager(private val app: AppState) {
     private fun live(t: Tab): BrowserController {
         t.lastUsed = SystemClock.uptimeMillis()
         t.controller?.let { return it }
+        val maxLive = budget()
         // Make room first: freeze the least recently used live tabs until this one fits.
         while (true) {
             val live = tabs.indices.filter { tabs[it].controller != null }.map { TabPolicy.LiveTab(it, tabs[it].lastUsed) }
-            val keep = setOfNotNull(index, partnerIndex())
+            val keep = protectedIndices()
             val victim = TabPolicy.victim(live, tabs.indexOf(t), keep, maxLive) ?: break
             tabs[victim].freeze()
         }
         val saved = t.savedPair()
         val c = BrowserController(app.activity, app, t.isPrivate)
         t.controller = c
-        if (saved.first.startsWith("http")) c.load(saved.first)
+        if (saved.first.startsWith("http")) {
+            c.load(saved.first)
+            c.restoreScroll(saved.first, t.consumeScroll())
+        }
         return c
     }
 

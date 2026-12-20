@@ -187,8 +187,14 @@ private fun Header(app: AppState) {
         }
     }
     Row(Modifier.fillMaxWidth().padding(horizontal = Dim.SafeH), verticalAlignment = Alignment.CenterVertically) {
-        MoonLogo(Modifier.size(30.dp))
-        Txt("  Luna", T.title.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold))
+        FocusSurface({ app.navigate(Screen.Manager) },
+            Modifier.rememberFocus(app, "home", "nav:manager").height(48.dp), container = Glass) { focused ->
+            Row(Modifier.align(Alignment.Center).padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                MoonLogo(Modifier.size(26.dp))
+                Txt("  Luna", T.title.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold))
+            }
+        }
         Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (app.store.profiles.size > 1 || app.store.isGuest) ProfileChip(app, Modifier.rememberFocus(app, "home", "nav:profile"))

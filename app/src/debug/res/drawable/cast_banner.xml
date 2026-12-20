@@ -1,9 +1,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp" android:height="180dp" android:viewportWidth="320" android:viewportHeight="180">
-    <path android:fillColor="#0B2029" android:pathData="M0,0H320V180H0Z"/>
-    <path android:fillColor="#13313D" android:pathData="M0,0H160L80,180H0Z"/>
+    <path android:fillColor="#111125" android:pathData="M0,0H320V180H0Z"/>
+    <path android:fillColor="#271F47" android:pathData="M0,0H160L80,180H0Z"/>
     <path android:strokeColor="#79EED4" android:strokeWidth="6" android:strokeLineCap="round" android:pathData="M40,75V65Q40,59 46,59H106Q112,59 112,65V107Q112,113 106,113H77 M40,89A27,27 0,0 1,67,116 M40,102A14,14 0,0 1,54,116 M40,116l0.2,0"/>
     <path android:fillColor="#79EED4" android:pathData="M84,70 A14,14 0,1 0,101 88 A16,16 0,0 1,84 70"/>
     <path android:strokeColor="#EDFFFC" android:strokeWidth="6" android:strokeLineJoin="round" android:strokeLineCap="round"
-        android:pathData="M165,76 C149,61 135,77 135,89 C135,102 148,117 165,103 M174,108 L189,70 L204,108 M179,96H199 M238,75 C215,60 199,88 226,89 C251,91 239,119 213,104 M249,71 H281 M265,71V108"/>
+        android:pathData="M136,70V109H159 M168,70V96 Q168,110 181,110 Q194,110 194,96 V70 M208,109V70L233,109V70 M244,109L259,70L274,109 M249,97H269"/>
 </vector>

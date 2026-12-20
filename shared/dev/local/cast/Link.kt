@@ -48,6 +48,18 @@ class Link(ctx: Context, private val end: () -> Unit) : PeerConnection.Observer 
     fun accept(answer: String) {
         if (!closed) pc.setRemoteDescription(observer(), SessionDescription(SessionDescription.Type.ANSWER, answer))
     }
+
+    /** Read just the encoder's quality restriction. Stats never leave this device. */
+    fun senderPressure(result: (String?) -> Unit) {
+        if (closed) return
+        if (!connected) { result(null); return }
+        pc.getStats { report ->
+            val reason = report.statsMap.values.firstOrNull {
+                it.type == "outbound-rtp" && it.members["kind"] == "video"
+            }?.members?.get("qualityLimitationReason") as? String
+            main { result(reason) }
+        }
+    }
     fun receive(offer: String, ready: (String) -> Unit) {
         gathered = ready
         pc.setRemoteDescription(observer { pc.createAnswer(observer(), MediaConstraints()) },

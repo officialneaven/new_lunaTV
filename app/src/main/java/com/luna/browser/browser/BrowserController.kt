@@ -75,6 +75,10 @@ data class VideoState(
     val buffering: Boolean,
     val failed: Boolean,
     val rate: Double = 1.0,
+    val width: Int = 0,
+    val height: Int = 0,
+    val frames: Long = -1,
+    val dropped: Long = -1,
 )
 
 data class Osd(val label: String, val icon: ImageVector?, val id: Long)
@@ -84,6 +88,7 @@ data class Osd(val label: String, val icon: ImageVector?, val id: Long)
  * the virtual cursor, and remote-control handling for pages and fullscreen video.
  */
 class BrowserController(private val activity: Activity, private val app: AppState, val isPrivate: Boolean = false) {
+    val showVideoStats get() = !app.touch && app.store.bool(K.VIDEO_STATS)
     // Each profile has its own cookies and site data (where the web engine can separate them): set before anything loads.
     // A private tab uses the shared private profile instead and leaves no trace in the history, resume or thumbnails.
     private val webProfile = if (isPrivate) WebProfiles.PRIVATE else app.store.profileId
@@ -279,11 +284,36 @@ class BrowserController(private val activity: Activity, private val app: AppStat
 
     /** True while the browser screen is showing; the inline video watcher only runs then. */
     private var active = false
+    private var disposed = false
+    private var pausedByHost = false
+    private var pendingScroll: Pair<String, Int>? = null
+    var hasEditedForm = false
+        private set
+
+    fun restoreScroll(address: String, y: Int) {
+        if (!app.touch && y > 0 && !isPrivate) pendingScroll = address to y
+    }
+
+    fun hostPaused(paused: Boolean) {
+        if (disposed || pausedByHost == paused) return
+        pausedByHost = paused
+        if (paused && app.display.active)
+            webView.evaluateJavascript(videoJs(pauseJs,"pause",0),null)
+        handler.removeCallbacks(inlineWatch)
+        handler.removeCallbacks(poll)
+        if (paused) {
+            webView.onPause()
+        } else if (active) {
+            webView.onResume()
+            if (customView == null) startInlineWatch() else startPolling()
+        }
+    }
 
     /** The page comes on screen; [focus] is false for the half of a split screen that does not get the keys. */
     fun onEnter(focus: Boolean = true) {
         active = true
-        startInlineWatch()
+        pausedByHost = false
+        if (customView == null) startInlineWatch() else startPolling()
         applySettings()
         if (uaChanged && webView.url != null) webView.reload()
         uaChanged = false
@@ -317,8 +347,21 @@ class BrowserController(private val activity: Activity, private val app: AppStat
     }
 
     fun onLeave() {
+        if (disposed) return
         active = false
         handler.removeCallbacks(inlineWatch)
+        handler.removeCallbacks(poll)
+        if (!app.touch && !disposed) {
+            val page = url
+            // Only ask for a flag. No field contents ever cross the bridge.
+            hasEditedForm = true
+            webView.evaluateJavascript("window.__lunaEdited===true") { changed ->
+                if (!disposed && page == url) {
+                    hasEditedForm = changed == "true"
+                    if (!active && !hasEditedForm) app.tabs.trim()
+                }
+            }
+        }
         // Remember where the video was left before the page is paused.
         if (customView == null) {
             webView.evaluateJavascript(videoJs("", "state", 0)) { r ->
@@ -330,13 +373,18 @@ class BrowserController(private val activity: Activity, private val app: AppStat
         webView.onPause()
     }
 
-    fun destroy() {
+    fun destroy(rendererGone: Boolean = false) {
+        if (disposed) return
+        disposed = true
+        customView?.keepScreenOn = false
+        customView = null
+        customCb = null
         runCatching { tts?.stop(); tts?.shutdown() }
         tts = null
         active = false
         handler.removeCallbacksAndMessages(null)
         (webView.parent as? android.view.ViewGroup)?.removeView(webView)
-        if (isPrivate) runCatching { webView.clearCache(true); webView.clearHistory(); webView.clearFormData() }
+        if (isPrivate && !rendererGone) runCatching { webView.clearCache(true); webView.clearHistory(); webView.clearFormData() }
         webView.destroy()
     }
 
@@ -346,6 +394,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
      * tries `www.` and plain http, and as a last resort searches for the text.
      */
     fun load(target: String, typed: String? = null) {
+        pendingScroll = null
         fallbacks.clear()
         fallbacks.addAll(WwwFallback.candidates(target, bare = typed != null))
         searchFallback = typed
@@ -631,6 +680,10 @@ class BrowserController(private val activity: Activity, private val app: AppStat
 
     // ---- WebViewClient / ChromeClient ----
     private val client = object : WebViewClient() {
+        override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+            if (!disposed) app.rendererLost(this@BrowserController)
+            return true
+        }
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val scheme = request.url.scheme ?: return false
             if (scheme != "http" && scheme != "https" && scheme != "about" && scheme != "file" && scheme != "data" && scheme != "blob") return true
@@ -666,6 +719,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
         }
 
         override fun onPageStarted(view: WebView, pageUrl: String?, favicon: Bitmap?) {
+            hasEditedForm = false
             pageStartedAt = SystemClock.uptimeMillis()
             if (!readerPending) pageBlocked = 0
             closeFind()
@@ -693,6 +747,21 @@ class BrowserController(private val activity: Activity, private val app: AppStat
         }
 
         override fun onPageFinished(view: WebView, pageUrl: String?) {
+            if (!app.touch && error == null) {
+                view.evaluateJavascript("""(function(){
+                    if(window.__lunaEditWatch)return;window.__lunaEditWatch=true;
+                    document.addEventListener('input',function(e){if(e.isTrusted)window.__lunaEdited=true},true);
+                    document.addEventListener('submit',function(e){if(e.isTrusted)window.__lunaEdited=false},true);
+                })()""", null)
+                val restore = pendingScroll
+                if (restore != null && pageUrl == restore.first) {
+                    pendingScroll = null
+                    handler.postDelayed({
+                        if (!disposed && active && view.url == restore.first && view.scrollY == 0)
+                            view.scrollTo(0,restore.second)
+                    }, 250)
+                }
+            }
             loading = false
             progress = 1f
             if (error == null) { fallbacks.clear(); searchFallback = null }   // reached: later failures are another page's
@@ -797,6 +866,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
             customCb = callback
             toolbarVisible = false
             customView = view
+            if (!app.touch) app.tabs.trim(video = true)
             video = null
             showControls()
             startPolling()
@@ -827,6 +897,11 @@ class BrowserController(private val activity: Activity, private val app: AppStat
             val temp = WebView(activity)
             temp.webViewClient = object : WebViewClient() {
                 private var done = false
+                override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+                    done = true
+                    view.destroy()
+                    return true
+                }
                 private fun redirect(v: WebView, target: String?) {
                     if (done || target == null || target == "about:blank") return
                     done = true
@@ -930,21 +1005,27 @@ class BrowserController(private val activity: Activity, private val app: AppStat
 
     /** Screenshots the visible page (GPU content included) into a small JPEG for home-screen cards. */
     private fun snapshot(u: String) {
-        if (isPrivate) return
+        if (isPrivate || disposed || !active || pausedByHost || capturing || app.display.active) return
         if (customView != null || toolbarVisible || webView.width == 0 || !webView.isAttachedToWindow) return
+        val owner = app.store.profileId
         capturing = true
         handler.postDelayed({
+            if (disposed || !active || pausedByHost || !webView.isAttachedToWindow ||
+                webView.width == 0 || url != u || owner != app.store.profileId || app.display.active) {
+                capturing = false
+                return@postDelayed
+            }
             val loc = IntArray(2)
             webView.getLocationInWindow(loc)
-            val w = 480
-            val h = (w.toFloat() * webView.height / webView.width).toInt().coerceAtLeast(1)
+            val w = if (!app.touch && app.store.str(K.TV_MODE) == "eco") 320 else 480
+            val h = (w.toFloat() * webView.height / webView.width).toInt().coerceIn(1,960)
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             try {
                 PixelCopy.request(
                     activity.window, Rect(loc[0], loc[1], loc[0] + webView.width, loc[1] + webView.height), bmp,
                     { res ->
                         capturing = false
-                        if (res == PixelCopy.SUCCESS) saveSnap(u, bmp)
+                        if (res == PixelCopy.SUCCESS && !disposed && owner == app.store.profileId && url == u) saveSnap(u, bmp)
                     }, handler,
                 )
             } catch (e: Exception) {
@@ -962,26 +1043,34 @@ class BrowserController(private val activity: Activity, private val app: AppStat
         var called = false
         fun finish() { if (!called) { called = true; done() } }
         if (isPrivate || !u.startsWith("http") || error != null || customView != null || webView.width == 0 || !webView.isAttachedToWindow || reader) { finish(); return }
+        if (capturing || app.display.active || disposed) { finish(); return }
+        val owner = app.store.profileId
         val wasToolbar = toolbarVisible
         toolbarVisible = false
         capturing = true
-        handler.postDelayed({ finish() }, 600)        // never keep the viewer waiting
+        handler.postDelayed({ finish() }, if (app.touch) 600 else 180)
         handler.postDelayed({
+            if (disposed || !active || pausedByHost || owner != app.store.profileId || url != u ||
+                app.display.active || webView.width == 0 || !webView.isAttachedToWindow) {
+                capturing = false
+                finish()
+                return@postDelayed
+            }
             val loc = IntArray(2)
             webView.getLocationInWindow(loc)
-            val w = 480
-            val h = (w.toFloat() * webView.height / webView.width).toInt().coerceAtLeast(1)
+            val w = if (!app.touch && app.store.str(K.TV_MODE) == "eco") 320 else 480
+            val h = (w.toFloat() * webView.height / webView.width).toInt().coerceIn(1,960)
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             try {
                 PixelCopy.request(
                     activity.window, Rect(loc[0], loc[1], loc[0] + webView.width, loc[1] + webView.height), bmp,
                     { res ->
                         capturing = false
-                        if (res == PixelCopy.SUCCESS) {
+                        if (res == PixelCopy.SUCCESS && !disposed && owner == app.store.profileId && url == u) {
                             val f = app.store.tabThumbFile(u)
                             Thread {
                                 runCatching { f.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 80, it) } }
-                                handler.post { app.store.tabThumbSaved(); finish() }
+                                handler.post { if (owner == app.store.profileId) app.store.tabThumbSaved(); finish() }
                             }.start()
                         } else finish()
                     }, handler,
@@ -990,7 +1079,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
                 capturing = false
                 finish()
             }
-        }, if (wasToolbar) 320L else 60L)
+        }, if (wasToolbar && app.touch) 320L else 60L)
     }
 
     private fun saveSnap(u: String, bmp: Bitmap) {
@@ -1399,7 +1488,8 @@ class BrowserController(private val activity: Activity, private val app: AppStat
 var vs=document.getElementsByTagName('video'),b=null,ba=-1;
 for(var i=0;i<vs.length;i++){var r=vs[i].getBoundingClientRect(),a=r.width*r.height;if(a>ba){ba=a;b=vs[i];}}
 if(!b)return null;$action
-return [b.paused,b.currentTime||0,isFinite(b.duration)?b.duration:0,(b.readyState<3&&!b.paused&&!b.ended),!!b.error,0,b.playbackRate||1];})()"""
+var q;try{q=b.getVideoPlaybackQuality();}catch(e){}
+return [b.paused,b.currentTime||0,isFinite(b.duration)?b.duration:0,(b.readyState<3&&!b.paused&&!b.ended),!!b.error,0,b.playbackRate||1,b.videoWidth,b.videoHeight,q?q.totalVideoFrames:-1,q?q.droppedVideoFrames:-1];})()"""
 
     private fun runVideo(
         action: String,
@@ -1418,7 +1508,8 @@ return [b.paused,b.currentTime||0,isFinite(b.duration)?b.duration:0,(b.readyStat
         if (r == null || r == "null") return null
         return try {
             val a = JSONArray(r)
-            VideoState(a.getBoolean(0), a.getDouble(1), a.getDouble(2), a.getBoolean(3), a.getBoolean(4), a.optDouble(6, 1.0))
+            VideoState(a.getBoolean(0), a.getDouble(1), a.getDouble(2), a.getBoolean(3), a.getBoolean(4),
+                a.optDouble(6, 1.0),a.optInt(7),a.optInt(8),a.optLong(9,-1),a.optLong(10,-1))
         } catch (e: Exception) { null }
     }
 
@@ -1631,6 +1722,7 @@ return [b.paused,b.currentTime||0,isFinite(b.duration)?b.duration:0,(b.readyStat
     }
 
     private fun showControls() {
+        if (!controlsVisible && customView != null && !polling) startPolling()
         controlsVisible = true
         lastControls = SystemClock.uptimeMillis()
         handler.removeCallbacks(hideControls)
@@ -1644,15 +1736,27 @@ return [b.paused,b.currentTime||0,isFinite(b.duration)?b.duration:0,(b.readyStat
         customCb?.onCustomViewHidden()
     }
 
+    private var polling = false
     private val poll = object : Runnable {
         override fun run() {
-            if (customView == null) return
-            runVideo("", done = {
-                trackProgress(it)
-                // Players reset the speed when they load the next episode or an ad: keep the one the viewer chose.
-                if (speed != 1.0 && kotlin.math.abs(it.rate - speed) > 0.01 && !it.buffering) runVideo("b.playbackRate=$speed;", "rate", speed)
-            })
-            handler.postDelayed(this, 600)
+            val owner = customView ?: return
+            if (!active || disposed || pausedByHost || polling) return
+            polling = true
+            webView.evaluateJavascript(videoJs("", "state", 0)) { r ->
+                polling = false
+                if (disposed || !active || pausedByHost || customView == null) return@evaluateJavascript
+                val state = parse(r)
+                if (owner === customView && state != null) {
+                    video = state
+                    trackProgress(state)
+                    if (speed != 1.0 && kotlin.math.abs(state.rate - speed) > 0.01 && !state.buffering)
+                        runVideo("b.playbackRate=$speed;", "rate", speed)
+                }
+                val interval = if (app.touch) 600L else TvPerformance.pollMs(
+                    app.store.str(K.TV_MODE), controlsVisible || pendingSeek != 0, state?.buffering == true)
+                handler.removeCallbacks(this)
+                handler.postDelayed(this, interval)
+            }
         }
     }
 
@@ -1712,8 +1816,10 @@ return [b.paused,b.currentTime||0,isFinite(b.duration)?b.duration:0,(b.readyStat
     private var noVideoChecks = 0
     private val inlineWatch = object : Runnable {
         override fun run() {
-            if (!active || customView != null) return
+            if (!active || pausedByHost || customView != null) return
             webView.evaluateJavascript(videoJs("", "state", 0)) { r ->
+                if (disposed || pausedByHost || !active || customView != null) return@evaluateJavascript
+                handler.removeCallbacks(this)
                 val s = parse(r)
                 if (s == null) noVideoChecks++ else { noVideoChecks = 0; trackProgress(s) }
                 if (active && customView == null) handler.postDelayed(this, if (noVideoChecks > 2) 12_000 else 4_000)

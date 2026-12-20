@@ -439,4 +439,27 @@
     <string name="hand_sent">已发送到手机</string>
     <string name="hand_pair">请在手机浏览器中扫码配对</string>
     <string name="hand_unavailable">请在非访客模式下打开普通标签页</string>
+    <string name="tm_name">Luna TV Manager</string>
+    <string name="tm_intro">性能、内存和电视应用</string>
+    <string name="tm_ram">可用内存</string>
+    <string name="tm_live">活动标签页 / 总计</string>
+    <string name="tm_auto">自动</string>
+    <string name="tm_speed">性能</string>
+    <string name="tm_cinema">影院</string>
+    <string name="tm_eco">节能</string>
+    <string name="tm_auto_d">根据可用内存调整标签页数量，优先播放全屏视频。</string>
+    <string name="tm_speed_d">内存充足时最多保留三个活动标签页。分屏时保留两个页面。</string>
+    <string name="tm_cinema_d">为视频预留内存，减少后台标签页和动画。</string>
+    <string name="tm_eco_d">减少活动标签页、特效和视频检查频率。</string>
+    <string name="tm_trim">休眠后台标签页</string>
+    <string name="tm_confirm">未保存的更改可能丢失。再按一次确认。</string>
+    <string name="tm_result">已休眠的标签页：%1$d</string>
+    <string name="tm_hw">硬件解码 · 设备标称上限</string>
+    <string name="tm_apps">电视应用</string>
+    <string name="tm_empty">未找到兼容的电视应用。</string>
+    <string name="tm_failed">无法打开此应用。</string>
+    <string name="tm_lost">页面已中断。选择标签页以重新加载。</string>
+    <string name="tm_stats">视频统计</string>
+    <string name="tm_stats_d">有数据时在全屏控制栏中显示分辨率和丢帧数。</string>
+    <string name="tm_drop">丢帧 %1$d / %2$d</string>
 </resources>

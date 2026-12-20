@@ -8,6 +8,8 @@ import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.launch
 import com.luna.browser.ui.LunaApp
 
 class MainActivity : ComponentActivity() {
@@ -26,6 +28,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         app = AppState(this)
+        app.scope.launch {
+            snapshotFlow { app.display.active }.collect { casting ->
+                if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                    app.visiblePages().forEach { it.hostPaused(casting) }
+                    if (casting) app.tabs.trim(force = true)
+                }
+            }
+        }
         app.onExit = { finish() }
         app.voiceAvailable = packageManager.resolveActivity(voiceIntent(), 0) != null
         app.startVoice = {
@@ -64,6 +74,12 @@ class MainActivity : ComponentActivity() {
         return super.dispatchKeyEvent(event)
     }
 
+    override fun dispatchGenericMotionEvent(event: android.view.MotionEvent): Boolean {
+        if (event.isFromSource(android.view.InputDevice.SOURCE_MOUSE))
+            com.luna.browser.ui.components.Interaction.touch()
+        return super.dispatchGenericMotionEvent(event)
+    }
+
     override fun onStart() {
         super.onStart()
         app.foreground = true
@@ -81,12 +97,19 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
-        if (app.screen == Screen.Browser) app.browser.webView.onPause()
+        app.visiblePages().forEach { it.hostPaused(true) }
     }
 
     override fun onResume() {
         super.onResume()
-        if (app.screen == Screen.Browser) app.browser.webView.onResume()
+        app.visiblePages().forEach { it.hostPaused(app.display.active) }
+        app.tabs.trim()
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (::app.isInitialized && level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN)
+            app.tabs.trim(force = true)
     }
 
     override fun onDestroy() {

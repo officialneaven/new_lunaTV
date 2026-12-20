@@ -302,6 +302,7 @@ private fun rows(category: Int, app: AppState, ticket: String): List<SRow> {
             // The stored engine is always offered, even if the current language doesn't list it.
             val engines = (searchEnginesFor(app.lang) + s.str(K.ENGINE)).distinct()
             listOf(
+                Action(app.s(R.string.tm_name), app.s(R.string.tm_intro)) { app.navigate(Screen.Manager) },
                 Choice(K.LANGUAGE, app.s(R.string.set_language), app.s(R.string.set_language_d), listOf("auto" to app.s(R.string.lang_auto)) + Languages),
                 Choice(K.ENGINE, app.s(R.string.set_engine), app.s(R.string.set_engine_d), engines.map { it to it }),
                 Choice(
@@ -352,6 +353,7 @@ private fun rows(category: Int, app: AppState, ticket: String): List<SRow> {
             Info(app.s(R.string.set_rules), "%,d".format(app.locale, app.ads.listSize)),
         )
         4 -> listOf(
+            Toggle(K.VIDEO_STATS, app.s(R.string.tm_stats), app.s(R.string.tm_stats_d)),
             Choice(K.SEEK_STEP, app.s(R.string.set_seek), app.s(R.string.set_seek_d), listOf("5", "10", "15", "30").map { it to app.s(R.string.sec_n, it.toInt()) }),
             Info(app.s(R.string.info_ok), app.s(R.string.info_ok_v)),
             Info(app.s(R.string.info_lr), app.s(R.string.info_lr_v)),

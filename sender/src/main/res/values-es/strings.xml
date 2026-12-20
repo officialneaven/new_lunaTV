@@ -76,7 +76,7 @@
     <string name="air_confirm">¿Forzar la detención en la TV? Se interrumpirán la reproducción y las transferencias. Podrías perder cambios sin guardar.</string>
     <string name="air_stopped">Detenida en la TV.</string>
     <string name="air_cast">Usar TV de AirMouse</string>
-    <string name="air_cast_error">Conecta AirMouse y abre Luna Web Cast 3 en la TV con el mando móvil activado. También puedes escanear el QR.</string>
+    <string name="air_cast_error">Conecta AirMouse y abre Luna TV Manager en la TV con el mando móvil activado. También puedes escanear el QR.</string>
     <string name="air_background">Volver mantiene la conexión. Usa el botón rojo para desconectar.</string>
     <string name="air_retrying">Reconectando a la TV…</string>
 </resources>

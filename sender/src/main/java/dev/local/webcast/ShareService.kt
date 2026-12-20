@@ -25,6 +25,27 @@ class ShareService : Service() {
     private var source: VideoSource? = null
     private var track: VideoTrack? = null
     private val main = Handler(Looper.getMainLooper())
+    private val quality = CastQuality()
+    private var size = 0 to 0
+
+    private fun adapt(w: Int, h: Int) {
+        size = w to h
+        val scale = minOf(1f, quality.longEdge.toFloat() / maxOf(w,h,1))
+        fun even(n: Int) = ((n * scale / 2).roundToInt() * 2).coerceAtLeast(2)
+        source?.adaptOutputFormat(even(w),even(h),quality.fps)
+    }
+
+    private fun monitor(session: Link) {
+        main.postDelayed({
+            if (link !== session) return@postDelayed
+            session.senderPressure { reason ->
+                if (link === session) {
+                    if (quality.observe(reason)) adapt(size.first,size.second)
+                    monitor(session)
+                }
+            }
+        },5000)
+    }
     override fun onBind(intent: Intent?) = null
 
     private fun dimensions(w: Int, h: Int): Pair<Int, Int> {
@@ -57,7 +78,10 @@ class ShareService : Service() {
                 override fun onStop() { main.post { if (link === session) stopSelf() } }
                 override fun onCapturedContentResize(width: Int, height: Int) {
                     val (w,h) = dimensions(width,height)
-                    main.post { if (link === session) capture?.changeCaptureFormat(w,h,30) }
+                    main.post { if (link === session) {
+                        capture?.changeCaptureFormat(w,h,30)
+                        adapt(w,h)
+                    } }
                 }
             })
             capture = capturer
@@ -65,6 +89,8 @@ class ShareService : Service() {
             val dm = resources.displayMetrics
             val (w,h) = dimensions(dm.widthPixels, dm.heightPixels)
             capturer.startCapture(w,h,30)
+            adapt(w,h)
+            monitor(session)
             val video = session.factory.createVideoTrack("page", src)
             track = video
             session.send(video) { offer ->
@@ -94,6 +120,7 @@ class ShareService : Service() {
         active.value = false
         val old = link
         link = null
+        main.removeCallbacksAndMessages(null)
         runCatching { capture?.stopCapture() }
         capture?.dispose()
         track?.dispose()

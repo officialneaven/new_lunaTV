@@ -13,7 +13,7 @@ android {
         applicationId = "com.luna.browser"
         minSdk = 26
         targetSdk = 34
-        versionCode = 21
+        versionCode = 22
         versionName = "0.10.3"
     }
 
@@ -47,7 +47,7 @@ android {
             // A separate app id, so a debug build installs NEXT TO the release app (own data, own launcher
             // icon "Luna · Web Cast") instead of fighting it over the signing key.
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-webcast.3"
+            versionNameSuffix = "-manager.4-dev"
         }
         release {
             isMinifyEnabled = true
@@ -55,12 +55,25 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("dev")
         }
+        create("manager") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-manager.4"
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            matchingFallbacks += "release"
+        }
+    }
+    sourceSets["manager"].apply {
+        manifest.srcFile("src/debug/AndroidManifest.xml")
+        res.srcDir("src/debug/res")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    testOptions.unitTests.isIncludeAndroidResources = true
     // Google's encrypted dependency list is not needed, and F-Droid rejects it.
     dependenciesInfo { includeInApk = false }
 }
@@ -89,6 +102,8 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.15.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
     // The Android SDK stubs have no org.json implementation, which unit tests need.
     testImplementation("org.json:json:20240303")
 }

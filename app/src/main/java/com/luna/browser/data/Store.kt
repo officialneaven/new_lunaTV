@@ -167,6 +167,8 @@ object K {
     const val SEEK_STEP = "seekStep"
     const val THIRD_PARTY = "thirdParty"
     const val REDUCE_MOTION = "reduceMotion"
+    const val TV_MODE = "tvPerformance"
+    const val VIDEO_STATS = "tvVideoStats"
     const val ANIMATED_BG = "animatedBg"
     const val THEME = "theme"
     const val GLASS = "glass"
@@ -241,6 +243,8 @@ class Store(ctx: Context, touch: Boolean = false) {
         K.ADBLOCK to "true", K.BLOCK_POPUPS to "true",
         K.SEEK_STEP to "10", K.THIRD_PARTY to "true",
         // Entry-level TVs start with the light settings; everything can be switched back on in Settings.
+        K.TV_MODE to "auto",
+        K.VIDEO_STATS to "false",
         K.THEME to "night", K.GLASS to "true", K.REDUCE_MOTION to lowEnd.toString(), K.ANIMATED_BG to (!lowEnd).toString(),
         K.TIP_SHOWN to "false", K.LANGUAGE to "auto",
         K.PHONE to "true", K.PHONE_PIN to "",

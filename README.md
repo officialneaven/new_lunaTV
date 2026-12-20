@@ -8,7 +8,7 @@
 
 These debug-signed APKs are stored with Git LFS. Use the download button on each file page or run `git lfs pull` after cloning. [SHA-256 checksums](apks/) are included alongside the files. Pair only your own TV on trusted Wi-Fi. Wireless debugging grants access beyond mouse control.
 
-This local branch adds [Luna Mobile 2.2, AirMouse and Web Cast](docs/WEB_CAST.md). The touch browser shares Luna's browser engine, themes and cards with the TV. A paired phone can send tabs, follow scrolling, show a live browser or continue reading a page returned by the TV. A desktop sender is also included.
+The source now includes [Luna TV Manager 4 and Luna Mobile 2.3](docs/WEB_CAST.md). Choose the Luna logo on Home to manage browsing performance, see available memory and decoder capabilities or open a TV app. The paired phone can send tabs, follow scrolling, share a live view and control the TV with AirMouse. A desktop sender is also included.
 
 ### The web browser built for your TV remote
 

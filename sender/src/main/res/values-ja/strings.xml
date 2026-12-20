@@ -76,7 +76,7 @@
     <string name="air_confirm">テレビで強制停止しますか？再生と転送が止まり、未保存の変更が失われる場合があります。</string>
     <string name="air_stopped">テレビで停止しました。</string>
     <string name="air_cast">AirMouse のテレビを使用</string>
-    <string name="air_cast_error">AirMouse を接続し、テレビで Luna Web Cast 3 を開いてスマホのリモコンをオンにしてください。QR も使えます。</string>
+    <string name="air_cast_error">AirMouse を接続し、テレビで Luna TV Manager を開いてスマホのリモコンをオンにしてください。QR も使えます。</string>
     <string name="air_background">戻っても接続は続きます。赤いボタンで切断します。</string>
     <string name="air_retrying">再接続中…</string>
 </resources>

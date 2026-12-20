@@ -76,7 +76,7 @@
     <string name="air_confirm">TV에서 강제 종료할까요? 재생과 전송이 중지되며 저장되지 않은 변경 사항이 손실될 수 있습니다.</string>
     <string name="air_stopped">TV에서 중지했습니다.</string>
     <string name="air_cast">AirMouse TV 사용</string>
-    <string name="air_cast_error">AirMouse에 연결하고 TV에서 Luna Web Cast 3을 열어 휴대폰 리모컨을 켜세요. QR 스캔도 가능합니다.</string>
+    <string name="air_cast_error">AirMouse에 연결하고 TV에서 Luna TV Manager을 열어 휴대폰 리모컨을 켜세요. QR 스캔도 가능합니다.</string>
     <string name="air_background">뒤로 가도 연결이 유지됩니다. 빨간 버튼으로 연결을 끊으세요.</string>
     <string name="air_retrying">TV 재연결 중…</string>
 </resources>

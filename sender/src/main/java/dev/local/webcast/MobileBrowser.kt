@@ -91,7 +91,7 @@ internal fun MobileBrowser(phone: SendActivity) {
                         Screen.Browser -> Pages(phone)
                         Screen.Tabs -> TabGrid(app, ::back)
                         Screen.Favorites, Screen.History -> Library(app, screen == Screen.History)
-                        Screen.Settings -> Preferences(app)
+                        Screen.Settings, Screen.Manager -> Preferences(app)
                         Screen.Profiles -> Profiles(phone)
                     }
                 }
