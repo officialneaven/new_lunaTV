@@ -8,6 +8,7 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.apk
+!/apks/*.apk
 *.aab
 
 # Release signing material (the public dev key app/dev.keystore is intentionally tracked)

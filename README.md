@@ -4,6 +4,10 @@
 
 # Luna Browser
 
+**Personal Android builds** · [Luna Mobile 2.2 for phones](apks/Luna-Mobile-2.2-AirMouse.apk) · [Luna Web Cast 3 for TV](apks/Luna-Web-Cast-TV-3.apk)
+
+These debug-signed APKs are stored with Git LFS. Use the download button on each file page or run `git lfs pull` after cloning. [SHA-256 checksums](apks/) are included alongside the files. Pair only your own TV on trusted Wi-Fi. Wireless debugging grants access beyond mouse control.
+
 This local branch adds [Luna Mobile 2.2, AirMouse and Web Cast](docs/WEB_CAST.md). The touch browser shares Luna's browser engine, themes and cards with the TV. A paired phone can send tabs, follow scrolling, show a live browser or continue reading a page returned by the TV. A desktop sender is also included.
 
 ### The web browser built for your TV remote
