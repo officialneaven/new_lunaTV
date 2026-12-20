@@ -4,7 +4,7 @@
 
 # Luna Browser
 
-**Personal Android builds** · [Luna Mobile 2.2 for phones](apks/Luna-Mobile-2.2-AirMouse.apk) · [Luna Web Cast 3 for TV](apks/Luna-Web-Cast-TV-3.apk)
+**Personal Android builds** · [Luna TV Manager 4 for TV](apks/Luna-TV-Manager-4.apk) · [Luna Mobile 2.3 for phones](apks/Luna-Mobile-2.3-AirMouse.apk)
 
 These debug-signed APKs are stored with Git LFS. Use the download button on each file page or run `git lfs pull` after cloning. [SHA-256 checksums](apks/) are included alongside the files. Pair only your own TV on trusted Wi-Fi. Wireless debugging grants access beyond mouse control.
 
