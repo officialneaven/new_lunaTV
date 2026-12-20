@@ -442,4 +442,13 @@
     <string name="set_dark_unsupported">Нужен более новый веб-движок</string>
     <string name="set_cookies">Скрывать окна о cookie</string>
     <string name="set_cookies_d">Скрывает запросы согласия на cookie, ничего не принимая</string>
+    <string name="ph_tabs">Отправить вкладки · по одной ссылке в строке</string>
+    <string name="ph_tabs_err">Проверьте ссылки и свободные вкладки (максимум 8)</string>
+    <string name="ph_split">Открыть 2 страницы рядом</string>
+    <string name="tb_mobile">Телефон</string>
+    <string name="hand_ask">Отправить ссылку и позицию чтения %1$s на %2$s?</string>
+    <string name="hand_send">Отправить</string>
+    <string name="hand_sent">Отправлено на телефон</string>
+    <string name="hand_pair">Откройте мобильный браузер и отсканируйте QR-код</string>
+    <string name="hand_unavailable">Откройте обычную вкладку вне гостевого режима</string>
 </resources>

@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit
 
 /** What a phone can ask the TV to do. */
 enum class RemoteAction {
-    Ping, Open, Search, Type, TypeEnter,
+    Ping, Open, Search, Type, TypeEnter, Tabs, Split, Position,
     /** A remote key: pressed once, or held ([KeyDown] repeated, then [KeyUp]). */
     Key, KeyDown, KeyUp,
     Volume, Home,
@@ -49,6 +49,8 @@ class PhoneRemote(
     private val idleMs: Long = 8000,
     /** The favourites as JSON text (an array of {t, u}); a snapshot, safe to call from the server thread. */
     private val favorites: () -> String = { "[]" },
+    private val receive: (String, (String?) -> Unit) -> Unit = { _, reply -> reply(null) },
+    private val askForPage: (Handoff.Peer) -> Unit = {},
 ) {
     /** The port in use, or 0 when stopped. Observable, so Settings shows the live address. */
     var port by mutableIntStateOf(0)
@@ -71,6 +73,8 @@ class PhoneRemote(
     private var globalUntil = 0L
 
     private var wanted = false
+    val pairing = Pairing()
+    val handoff = Handoff(pairing)
     private val open = java.util.Collections.synchronizedSet(HashSet<Socket>())
 
     @Synchronized
@@ -94,6 +98,8 @@ class PhoneRemote(
     @Synchronized
     fun stop() {
         wanted = false
+        pairing.clear()
+        handoff.clear()
         // Open keep-alive connections must not outlive "Luna is on screen".
         synchronized(open) { open.toList() }.forEach { runCatching { it.close() } }
         server?.let { runCatching { it.close() } }
@@ -220,7 +226,10 @@ class PhoneRemote(
             if (now < globalUntil || now < (fails[client]?.until ?: 0L)) return 429 to reply(false, "locked")
         }
         val given = form["pin"] ?: ""
-        val ok = MessageDigest.isEqual(given.toByteArray(), pin().toByteArray())
+        val exchange = form["act"] == "pair"
+        val session = if (exchange) pairing.redeem(given) else null
+        val ok = if (exchange) session != null else pairing.valid(given) ||
+            (given.isNotEmpty() && MessageDigest.isEqual(given.toByteArray(), pin().toByteArray()))
         synchronized(this) {
             val f = fails.getOrPut(client) { Fails() }
             if (!ok) {
@@ -232,6 +241,26 @@ class PhoneRemote(
             }
             f.count = 0
         }
+        if (exchange) return 200 to JSONObject().put("ok", true).put("session", session).toString()
+        if (form["act"] == "inbox" || form["act"] == "pull") {
+            val mobile = handoff.online(given, client) ?: return 403 to reply(false, "qr")
+            if (form["act"] == "pull") {
+                if (!handoff.mayAsk()) return 409 to reply(false, "busy")
+                askForPage(mobile)
+                return 200 to reply(true, "")
+            }
+            return 200 to JSONObject().put("ok", true)
+                .put("page", handoff.collect(mobile).orEmpty()).toString()
+        }
+        if (form["act"] == "cast") {
+            val offer = dev.local.cast.Session.offer(form["text"].orEmpty(), client)
+                ?: return 400 to reply(false, "offer")
+            val ready = CountDownLatch(1)
+            var answer: String? = null
+            receive(offer) { answer = it; ready.countDown() }
+            if (!ready.await(5, TimeUnit.SECONDS) || answer == null) return 409 to reply(false, "busy")
+            return 200 to JSONObject().put("ok", true).put("answer", answer).toString()
+        }
         if (form["act"] == "favs") {
             // Read-only list for the phone's Favorites tab: what the PIN holder could see on the TV anyway.
             return 200 to JSONObject().put("ok", true).put("error", "").put("favs", org.json.JSONArray(favorites())).toString()
@@ -239,6 +268,9 @@ class PhoneRemote(
         val action = when (form["act"]) {
             "ping" -> RemoteAction.Ping
             "open" -> RemoteAction.Open
+            "tabs" -> RemoteAction.Tabs
+            "split" -> RemoteAction.Split
+            "position" -> RemoteAction.Position
             "search" -> RemoteAction.Search
             "type" -> RemoteAction.Type
             "enter" -> RemoteAction.TypeEnter
@@ -254,13 +286,29 @@ class PhoneRemote(
             "fd" -> RemoteAction.FavDel
             else -> return 400 to reply(false, "act")
         }
-        val text = (form["text"] ?: "").take(MAX_TEXT)
+        val raw = form["text"].orEmpty()
+        val text = when (action) {
+            RemoteAction.Tabs, RemoteAction.Split -> {
+                val urls = dev.local.cast.Session.pages(raw) ?: return 400 to reply(false, "tabs")
+                if (action == RemoteAction.Split && urls.size != 2) return 400 to reply(false, "tabs")
+                urls.joinToString("\n")
+            }
+            RemoteAction.Position -> {
+                if (dev.local.cast.Session.position(raw) == null) return 400 to reply(false, "tabs")
+                raw
+            }
+            else -> raw.take(MAX_TEXT)
+        }
         if (action != RemoteAction.Ping && action != RemoteAction.Home && action != RemoteAction.Tap && text.isBlank()) return 400 to reply(false, "text")
         val latch = CountDownLatch(1)
         var success = false
         perform(action, text) { success = it; latch.countDown() }
         latch.await(3, TimeUnit.SECONDS)
-        val failure = if (action == RemoteAction.FavAdd || action == RemoteAction.FavDel) "fav" else "nofield"
+        val failure = when(action) {
+            RemoteAction.Tabs, RemoteAction.Split, RemoteAction.Position -> "tabs"
+            RemoteAction.FavAdd, RemoteAction.FavDel -> "fav"
+            else -> "nofield"
+        }
         return 200 to reply(success, if (success) "" else failure)
     }
 
@@ -434,6 +482,8 @@ textarea{min-height:128px;resize:none}textarea:focus,input:focus{outline:2px sol
 </div>
 <div id="typing" hidden>
 <div class="card"><textarea id="text" placeholder="{{ph_hint}}" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<button id="sendTabs" class="btn sec"><svg class="ic"><use href="#i-tv"/></svg>{{ph_tabs}}</button>
+<button id="sendSplit" class="btn sec"><svg class="ic"><use href="#i-tv"/></svg>{{ph_split}}</button>
 <button id="open" class="btn pri"><svg class="ic"><use href="#i-tv"/></svg>{{ph_open}}</button>
 <button id="search" class="btn sec"><svg class="ic"><use href="#i-search"/></svg>{{ph_search}}</button>
 <button id="type" class="btn sec"><svg class="ic"><use href="#i-type"/></svg>{{ph_type}}</button>
@@ -449,6 +499,8 @@ textarea{min-height:128px;resize:none}textarea:focus,input:focus{outline:2px sol
 var L=__LABELS__,pin=null;try{pin=localStorage.getItem('luna.pin')}catch(e){}
 var H=location.hash||'',share=null,om=H.match(/open=([^&]+)/);if(om){try{var su=decodeURIComponent(om[1]);if(/^https?:\/\//i.test(su))share=su.slice(0,2000)}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}}
 var qr=H.match(/pin=(\d{1,8})/);if(qr){pin=qr[1];try{history.replaceState(null,'',location.pathname)}catch(e){}}
+var ticket=H.match(/^#pair=([a-zA-Z0-9_-]{43})$/);
+if(ticket){pin=ticket[1];history.replaceState(null,'',location.pathname)}
 function $(i){return document.getElementById(i)}
 function say(t,e){var x=$('toast');x.textContent=t||'';x.className='toast'+(t?' show':'')+(e?' err':'');clearTimeout(say.t);if(t)say.t=setTimeout(function(){x.className='toast'},2400)}
 function live(ok){$('dot').className='dot'+(ok?' live':'')}
@@ -459,6 +511,15 @@ function result(j){if(j.ok){live(true);say(L.ph_sent);return}
 if(j.error==='pin'){try{localStorage.removeItem('luna.pin')}catch(e){}pin=null;show(false);say(L.ph_bad_pin,1)}
 else if(j.error==='locked')say(L.ph_locked,1);else if(j.error==='nofield')say(L.ph_nofield,1);else if(j.error==='fav')say(L.ph_fav_err,1);else say('?',1)}
 function send(act){var t=$('text').value;if(!t.trim())return;post(act,t).then(result).catch(function(){live(false);say('?',1)})}
+function sendGroup(act){
+ var lines=$('text').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean);
+ var text=lines.join('\n');
+ if(!lines.length||lines.length>8||!lines.every(function(u){try{var url=new URL(u);return /^https?:\/\//.test(u)&&!url.username&&!url.password&&u.length<=2000}catch(e){return false}})||body('tabs',text).length>8192)return say(L.ph_tabs_err,1);
+ if(act==='split'&&new Set(lines).size!==2)return say(L.ph_split,1);
+ post(act,text).then(function(j){if(j.error==='tabs')say(L.ph_tabs_err,1);else result(j)}).catch(function(){live(false);say(L.ph_tabs_err,1)})
+};
+$('sendTabs').onclick=function(){sendGroup('tabs')};
+$('sendSplit').onclick=function(){sendGroup('split')};
 function tab(t){$('remote').hidden=t!=='remote';$('typing').hidden=t!=='type';$('favs').hidden=t!=='favs';$('tabRemote').className=t==='remote'?'on':'';$('tabType').className=t==='type'?'on':'';$('tabFavs').className=t==='favs'?'on':'';if(t==='favs')loadFavs()}
 $('tabRemote').onclick=function(){tab('remote')};$('tabType').onclick=function(){tab('type')};$('tabFavs').onclick=function(){tab('favs')};
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
@@ -516,7 +577,7 @@ if(Object.keys(ptrs).length===0&&moved<10&&e.timeStamp-t0<260){buzz();key('tap',
 tp.addEventListener('pointerup',lift);tp.addEventListener('pointercancel',lift);
 tp.addEventListener('contextmenu',function(e){e.preventDefault()});
 document.addEventListener('visibilitychange',function(){if(document.hidden)Object.keys(holds).forEach(function(k){var el=document.querySelector('.hold[data-k="'+k+'"]');if(el)release(el)})});
-if(pin){post('ping','').then(function(j){if(j.ok){try{localStorage.setItem('luna.pin',pin)}catch(e){}show(true);live(true)}else{show(false);result(j)}}).catch(function(){show(false)})}else show(false);
+if(pin){post(ticket?'pair':'ping','').then(function(j){if(j.ok){if(ticket)pin=j.session;try{localStorage.setItem('luna.pin',pin)}catch(e){}show(true);live(true)}else{show(false);result(j)}}).catch(function(){show(false)})}else show(false);
 </script></body></html>""".replace("__LABELS__", "{{labels}}")
     }
 }

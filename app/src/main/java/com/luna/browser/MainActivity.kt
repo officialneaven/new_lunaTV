@@ -67,9 +67,14 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         app.foreground = true
+        AirCastProvider.visible = app
     }
 
     override fun onStop() {
+        if (AirCastProvider.visible === app) AirCastProvider.visible = null
+        app.closeHandoff()
+        app.remote.handoff.clear()
+        app.display.stop()
         app.foreground = false
         super.onStop()
     }

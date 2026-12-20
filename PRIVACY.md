@@ -1,5 +1,13 @@
 # Privacy policy
 
+**AirMouse in Luna Mobile 2.2.** Opening AirMouse discovers Wireless debugging services over local mDNS. Pairing uses the code from your TV. This grants the phone debugging privileges, which extend beyond mouse control. The app stores its client identity in Android Keystore and remembers one TV address, a server public key fingerprint, sensitivity and floating control preference locally. Confirm the connection address on the TV the first time. A foreground service keeps the session active across apps and can retry discovery after interruptions. Disconnect with the red button in AirMouse. To revoke trust, also remove Luna-AirMouse from Wireless debugging on the TV. Use trusted networks and disable Wireless debugging after use.
+
+AirMouse processes motion locally and transmits relative mouse movements, clicks and scrolling over ADB TLS. The optional overlay uses the display-over-other-apps permission. On request, Task Manager reads installed packages, launcher and protected service information, process names and memory from the connected TV. These results stay in memory. Confirming a stop sends the selected package name to that TV. The Web Cast shortcut requests a single-use ticket over ADB TLS from the visible, unlocked personal TV build and redeems it over the existing local HTTP connection. Any authorized ADB shell on the TV has the same access while Phone remote is enabled.
+
+Luna Mobile 2.0 keeps regular tabs, thumbnails, history, favourites, profiles, site settings and reading progress on the phone. Its browser uses the same filter-list downloads as Luna TV. The phone does not start a remote server or check for TV APK updates. The optional voice button launches the installed speech recognizer, whose provider may process audio online. Typed suggestions use local browser data. The tab picker and two-finger send gesture exclude private tabs. System screen capture can still expose everything visible in the selected app. Stop it before switching to sensitive pages.
+
+**Local Web Cast branch.** The Android companion processes camera frames locally for QR scanning. It remembers the last TV address. Its WebViews have their own persistent site data. Remote commands, URLs (including query strings), page position, session credentials and WebRTC signaling use unencrypted HTTP on the LAN. Only use a trusted network. The one-time QR contains a pairing ticket, not a permanent PIN. The browser remote stores its credential in local storage. The optional extension reads tab titles and URLs with permission when listing tabs. Only selected links are sent. When explicitly sharing live, the visible contents of the chosen capture surface, including sensitive content, stream over WebRTC without audio. No cloud relay is configured. See [Web Cast](docs/WEB_CAST.md).
+
 *Luna Browser — last updated 15 November 2026*
 
 Luna Browser ("Luna") is an open-source web browser for Android TV. **Luna does not collect, store on a server, sell or
@@ -7,6 +15,10 @@ share your personal data.** There are no accounts, no analytics, no advertising 
 services in the app.
 
 ## What stays on your TV
+
+While a QR-paired mobile browser is open it polls the TV for a return page. Only TV confirmation releases the focused regular tab's address and approximate scroll percentage to the selected session. Guest and private tabs cannot be returned. An undelivered link is held in memory for at most eight seconds of eligibility, then discarded on the next check. The recipient sees the domain before accepting navigation. Links can include sensitive query strings. Use only on a trusted LAN. The mobile address bar submits search terms to Google when you enter a phrase instead of a URL.
+
+On the laptop the optional Android installer helper serves only the companion APK over local HTTP on demand, with a random link valid for ten minutes or one completed transfer. The QR preview is only served on loopback.
 
 History, favourites, open tabs, thumbnails, per-site settings, video positions, settings and the number of blocked ads
 are stored in the app's private storage on your TV. They are never sent to the developer or to anyone else. Address

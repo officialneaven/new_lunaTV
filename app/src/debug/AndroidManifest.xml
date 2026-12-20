@@ -3,5 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- So the debug build is told apart from the release app in the TV launcher. -->
-    <application android:label="Luna (debug)" tools:replace="android:label" />
+    <application android:label="Luna · Web Cast" android:banner="@drawable/cast_banner"
+        tools:replace="android:label,android:banner">
+        <provider android:name="com.luna.browser.AirCastProvider"
+            android:authorities="com.luna.browser.debug.aircast"
+            android:exported="true" android:permission="android.permission.DUMP"
+            android:grantUriPermissions="false" />
+    </application>
 </manifest>

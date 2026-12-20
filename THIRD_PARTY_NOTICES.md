@@ -5,8 +5,14 @@ data. Each remains under its own license.
 
 ## Libraries linked into the app
 
+The AirMouse preview uses [libadb-android 3.1.1](https://github.com/MuntashirAkon/libadb-android/tree/3.1.1) (Apache-2.0 option and file-specific notices), [Conscrypt Android](https://github.com/google/conscrypt) (Apache-2.0 and bundled notices), [spake2-android](https://github.com/MuntashirAkon/spake2-java) and [Bouncy Castle](https://www.bouncycastle.org/about/license/). See the linked projects for their respective licenses and source.
+
+The optional desktop installation helper uses [node-qrcode](https://github.com/soldair/node-qrcode) under the MIT license.
+
 | Component | License |
 |---|---|
+| [WebRTC SDK for Android](https://github.com/webrtc-sdk/android) | WebRTC BSD and bundled third-party licenses |
+| [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) in the sender | Apache-2.0 |
 | [Jetpack Compose](https://developer.android.com/jetpack/compose), AndroidX (core, activity, webkit, profileinstaller) | Apache-2.0 |
 | [Kotlin](https://kotlinlang.org/) standard library and [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | Apache-2.0 |
 | [Coil](https://coil-kt.github.io/coil/) (image loading) | Apache-2.0 |

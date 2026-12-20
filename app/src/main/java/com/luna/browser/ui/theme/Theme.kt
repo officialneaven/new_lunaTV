@@ -36,16 +36,16 @@ object Dim {
     val SafeV = 27.dp
     val Gap = 16.dp
     val Radius = 16.dp
-    val RowHeight = 76.dp
+    val RowHeight = 68.dp
 }
 
 /** Type scale, tuned for ~3 m viewing distance. */
 object T {
-    val display = TextStyle(fontSize = 44.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
-    val title = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
-    val body = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
-    val label = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
-    val caption = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal, color = TextSecondary)
+    val display = TextStyle(fontSize = 40.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+    val title = TextStyle(fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+    val body = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
+    val label = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
+    val caption = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal, color = TextSecondary)
 }
 
 val LocalReduceMotion = compositionLocalOf { false }

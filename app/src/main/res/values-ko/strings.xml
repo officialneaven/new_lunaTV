@@ -430,4 +430,13 @@
     <string name="set_dark_unsupported">더 새로운 웹 엔진이 필요합니다</string>
     <string name="set_cookies">쿠키 배너 숨기기</string>
     <string name="set_cookies_d">아무것도 동의하지 않고 쿠키 동의 창을 숨깁니다</string>
+    <string name="ph_tabs">탭 보내기 · 한 줄에 URL 하나</string>
+    <string name="ph_tabs_err">링크와 사용 가능한 탭을 확인하세요 (최대 8개)</string>
+    <string name="ph_split">두 페이지 나란히 열기</string>
+    <string name="tb_mobile">휴대폰</string>
+    <string name="hand_ask">%1$s의 링크와 읽던 위치를 %2$s에 보낼까요?</string>
+    <string name="hand_send">보내기</string>
+    <string name="hand_sent">휴대폰에 보냈습니다</string>
+    <string name="hand_pair">휴대폰 브라우저에서 QR 코드를 스캔하세요</string>
+    <string name="hand_unavailable">게스트 모드가 아닌 일반 탭을 여세요</string>
 </resources>

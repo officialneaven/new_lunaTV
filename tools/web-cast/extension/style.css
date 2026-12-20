@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#7ef3ce;--stroke:#28414a}
+body{margin:0;color:#f1fbfa;background:radial-gradient(ellipse at 12% 0%,#13383b,transparent 53%),#08151c;min-height:100vh;font:16px/1.5 "Segoe UI Variable","Segoe UI",sans-serif}
+main{width:min(660px,94vw);margin:auto;padding:30px 0 54px}
+header,.row{display:flex;align-items:center;gap:12px}
+header{font-size:21px;font-weight:650;letter-spacing:-.6px;margin-bottom:24px}
+header svg,small,b,span{color:var(--mint)}
+small,span{font:13px Consolas,monospace;letter-spacing:1.6px}
+small{margin-left:auto}
+section{border:1px solid var(--stroke);background:#0e2029;border-radius:24px;overflow:hidden;box-shadow:0 14px 52px #04101560}
+article,.top{padding:22px 28px}
+article+article{border-top:1px solid var(--stroke)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,5vw,38px);font-weight:650;letter-spacing:-1.5px}
+h2{font-size:21px;letter-spacing:-.4px}
+p{color:#b5cad1;margin:6px 0;font-size:15px}
+.fields{display:grid;grid-template-columns:1.65fr 1fr auto;gap:10px;align-items:end;margin-top:18px}
+label{font-size:14px;color:#c8dfe4;min-width:0}
+input,textarea,button{font:inherit;color:inherit;border-radius:11px;border:1px solid var(--stroke);padding:11px 14px}
+input,textarea{background:#08171e;width:100%;font-size:16px;color:white;margin-top:6px}
+textarea{min-height:88px;margin:12px 0 6px;resize:vertical}
+button{background:#203b45;font-size:15px;font-weight:650;cursor:pointer;white-space:nowrap;transition:filter .18s}
+button:hover{filter:brightness(1.25)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.primary,#pair{background:var(--mint);color:#072a26}
+#message{background:#173339;color:#c6e9df;border-block:1px solid #244849;padding:11px 28px;font-size:14px}
+#message.error,#stop{background:#492933;color:#ffced8}
+.wide{width:100%;margin-top:10px}
+.row{justify-content:space-between}
+#list{max-height:195px;overflow:auto;margin-top:12px}
+#list label{display:flex;gap:10px;align-items:center;border-top:1px solid var(--stroke);padding:8px;overflow-wrap:anywhere;cursor:pointer}
+input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;flex:none}
+@media(max-width:540px){.fields{grid-template-columns:1.5fr 1fr}#pair{grid-column:1/-1}.top,article,#message{padding:16px}.row{flex-wrap:wrap}main{padding-top:12px}header{margin-bottom:12px}}

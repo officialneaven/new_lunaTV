@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+- Luna Mobile 2.2 keeps AirMouse connected across apps, adds an optional floating pad and an on-demand TV task list, and reduces idle sensor and network activity. Personal Web Cast 3 lets the connected phone start Cast without scanning a QR code.
+
+- Luna Mobile 2.1 adds a personal AirMouse preview on Android 10+. Pair directly with a TV over Wireless debugging, then use touch, two-finger scroll, or wrist movement. The TV needs the Android HID tool and UHID support. End-to-end testing on the Find N5 is pending.
+
+- Luna Mobile 2.0 uses the same browser, themes, cards, tab manager, search suggestions, reading tools and filters as Luna TV. Phone controls support touch, pinch zoom, portrait and landscape split view, and two-way Web Cast. The local APK updates the 1.1 package.
+
+- Web Cast 1.1 adds standalone mobile browsing, a two-finger downward swipe and a TV toolbar action to return one page to a QR-paired phone at the current reading position.
+
+- Web Cast local branch: one-time QR pairing, Android sender and two-finger handoff, desktop sender and tab picker, remote groups and split view, video-only WebRTC, smaller TV controls.
+
 ## [0.10.3] - 2026-11-20
 
 ### Changed

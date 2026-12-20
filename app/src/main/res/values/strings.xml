@@ -256,7 +256,7 @@
     <string name="ph_bad_pin">Wrong PIN</string>
     <string name="ph_locked">Too many attempts. Wait half a minute.</string>
     <string name="ph_nofield">No text field is selected on the TV. Move the pointer onto it and press OK first.</string>
-    <string name="set_phone_qr">Scan with your phone camera to open the remote already paired.</string>
+    <string name="set_phone_qr">Scan with Web Cast or your camera. Each code works once and changes after 90 seconds.</string>
     <string name="ph_tab_remote">Remote</string>
     <string name="ph_tab_type">Type</string>
     <string name="tb_site">Site</string>
@@ -455,4 +455,13 @@
     <string name="set_dark_unsupported">Needs a newer web engine</string>
     <string name="set_cookies">Hide cookie banners</string>
     <string name="set_cookies_d">Hides cookie consent pop-ups without accepting anything</string>
+    <string name="ph_tabs">Send tabs · one URL per line</string>
+    <string name="ph_tabs_err">Check links and available tabs (8 total)</string>
+    <string name="ph_split">Open 2 pages side by side</string>
+    <string name="tb_mobile">Phone</string>
+    <string name="hand_ask">Send the link and reading position for %1$s to %2$s?</string>
+    <string name="hand_send">Send</string>
+    <string name="hand_sent">Sent to phone</string>
+    <string name="hand_pair">Open the mobile browser and pair using the QR code</string>
+    <string name="hand_unavailable">Open a regular web tab outside Guest mode</string>
 </resources>

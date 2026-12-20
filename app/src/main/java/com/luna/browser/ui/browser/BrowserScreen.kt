@@ -51,6 +51,7 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Mouse
 import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
@@ -278,7 +279,7 @@ private fun Toolbar(app: AppState, b: BrowserController) {
             b.hideToolbar()
         }
     }
-    Box(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 24.dp), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 27.dp), contentAlignment = Alignment.TopCenter) {
         AnimatedVisibility(
             visible = b.toolbarVisible,
             enter = slideInVertically(tween(ms(220))) { -it } + fadeIn(tween(ms(200))),
@@ -290,25 +291,25 @@ private fun Toolbar(app: AppState, b: BrowserController) {
             var inActions by remember { mutableStateOf(false) }
             Column(
                 Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(26.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(Color(0xE6121622))
-                    .border(1.dp, Outline, RoundedCornerShape(26.dp))
-                    .padding(12.dp)
+                    .border(1.dp, Outline, RoundedCornerShape(22.dp))
+                    .padding(10.dp)
                     .onPreviewKeyEvent { e ->
                         b.touchToolbar()
                         if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionDown && inActions) { b.hideToolbar(); true } else false
                     },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 // Top row: the address (with what was blocked on this page), then Find and Split.
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     FocusSurface(
                         onClick = { b.hideToolbar(); app.openAddress(b.url) },
-                        modifier = Modifier.weight(1f).height(66.dp).focusRequester(addressFr),
-                        shape = RoundedCornerShape(33.dp),
+                        modifier = Modifier.weight(1f).height(56.dp).focusRequester(addressFr),
+                        shape = RoundedCornerShape(28.dp),
                     ) {
-                        Row(Modifier.padding(horizontal = 22.dp).align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(if (b.isPrivate) Icons.Rounded.VisibilityOff else if (b.url.startsWith("https")) Icons.Rounded.Lock else Icons.Rounded.Search, null, tint = TextSecondary, modifier = Modifier.size(24.dp))
+                        Row(Modifier.padding(horizontal = 18.dp).align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(if (b.isPrivate) Icons.Rounded.VisibilityOff else if (b.url.startsWith("https")) Icons.Rounded.Lock else Icons.Rounded.Search, null, tint = TextSecondary, modifier = Modifier.size(22.dp))
                             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                                 Txt(if (b.url.isEmpty()) stringResource(R.string.tb_address_hint) else hostOf(b.url), T.label)
                                 Txt(b.title.ifBlank { stringResource(R.string.tb_edit_hint) }, T.caption)
@@ -325,6 +326,12 @@ private fun Toolbar(app: AppState, b: BrowserController) {
                         }
                     }
                     PillButton(stringResource(R.string.tb_find), Icons.Rounded.FindInPage) { b.hideToolbar(); app.findOpen = true }
+                    if (!b.isPrivate && app.store.bool(K.PHONE)) {
+                        PillButton(stringResource(R.string.tb_mobile), Icons.Rounded.PhoneAndroid) {
+                            b.hideToolbar()
+                            app.sendToMobile()
+                        }
+                    }
                     if (app.splitOn) {
                         PillButton(stringResource(R.string.tb_split_switch), Icons.Rounded.SwapHoriz) { b.hideToolbar(); app.switchPane() }
                         PillButton(stringResource(R.string.tb_split_off), Icons.Rounded.CloseFullscreen, highlighted = true) { b.hideToolbar(); app.endSplit() }
@@ -365,12 +372,12 @@ private fun Toolbar(app: AppState, b: BrowserController) {
 private fun PillButton(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, highlighted: Boolean = false, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick,
-        modifier = Modifier.height(66.dp),
-        shape = RoundedCornerShape(33.dp),
+        modifier = Modifier.height(56.dp),
+        shape = RoundedCornerShape(28.dp),
         container = if (highlighted) Accent.copy(alpha = 0.2f) else Surface,
     ) {
-        Row(Modifier.padding(horizontal = 20.dp).align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, null, tint = if (highlighted) Accent else TextPrimary, modifier = Modifier.size(24.dp))
+        Row(Modifier.padding(horizontal = 16.dp).align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = if (highlighted) Accent else TextPrimary, modifier = Modifier.size(22.dp))
             Txt("  $label", T.label)
         }
     }

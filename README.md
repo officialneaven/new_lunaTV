@@ -4,6 +4,8 @@
 
 # Luna Browser
 
+This local branch adds [Luna Mobile 2.2, AirMouse and Web Cast](docs/WEB_CAST.md). The touch browser shares Luna's browser engine, themes and cards with the TV. A paired phone can send tabs, follow scrolling, show a live browser or continue reading a page returned by the TV. A desktop sender is also included.
+
 ### The web browser built for your TV remote
 
 Steer the web with the D-pad, watch from the sofa, skip the ads — on any Android TV or Google TV.
@@ -281,7 +283,11 @@ Luna has no accounts, no analytics and no telemetry. The only network traffic be
 | Request | When | Why |
 |---|---|---|
 | Filter lists: EasyList (`easylist.to`) or, for Vietnamese, ABPVN (`raw.githubusercontent.com`, `abpvn.com`), plus Luna's own `luna.txt` from this repository (`raw.githubusercontent.com`) | first run, then daily | ad-blocking rules (each list can be switched off in Settings) |
-| `api.github.com` (latest release) | once a day, only for builds **not** installed from a store | tells you a newer Luna exists; nothing is downloaded or installed (switch off in Settings → About) |
+| `api.github.com` (latest release) | once a day for sideloaded TV builds, disabled in Luna Mobile | tells you a newer Luna exists; nothing is downloaded or installed (switch off in Settings → About) |
+| Luna Mobile → paired TV over local HTTP | QR exchange, explicit commands, reading progress during linked scrolling and inbox checks while paired by QR in the foreground | transfers selected URLs and page positions. Use trusted Wi-Fi. Live video uses WebRTC. |
+| AirMouse → local network and selected TV | mDNS discovery, Wireless debugging pairing, ADB TLS input and reconnection while the session is active | A foreground service keeps control available across apps. Disconnect in AirMouse. Use only on trusted Wi-Fi. |
+| AirMouse → connected TV on request | Separate ADB TLS queries for running packages and memory, confirmed force-stop, or a one-time Web Cast ticket | Task details stay on the phone and TV. Web Cast still uses its local HTTP pairing endpoint. |
+| System speech recognizer | when you press the microphone | the speech provider may process audio online |
 | Thumbnails (`i.ytimg.com` or the page's own `og:image`) | home / history cards | artwork for pages you visited |
 | Incoming: your phone → the TV on port 8765 (LAN only, PIN-protected) | only while Luna is on screen and *Phone remote* is on | the phone remote |
 

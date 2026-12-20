@@ -87,7 +87,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
     // Each profile has its own cookies and site data (where the web engine can separate them): set before anything loads.
     // A private tab uses the shared private profile instead and leaves no trace in the history, resume or thumbnails.
     private val webProfile = if (isPrivate) WebProfiles.PRIVATE else app.store.profileId
-    val webView = WebView(activity).also { WebProfiles.apply(it, webProfile) }
+    val webView = (app.touchWebView?.invoke(activity) ?: WebView(activity)).also { WebProfiles.apply(it, webProfile) }
     private val cookies = WebProfiles.cookies(webProfile)
     private val handler = Handler(Looper.getMainLooper())
     private val density = activity.resources.displayMetrics.density
@@ -154,7 +154,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
     init {
         val def = WebSettings.getDefaultUserAgent(activity)
         val chrome = Regex("Chrome/[\\d.]+").find(def)?.value ?: "Chrome/124.0.0.0"
-        baseUa = def.replace("; wv", "").replace(Regex("Version/[\\d.]+ "), "").replace(" Mobile", "")
+        baseUa = if (app.touch) def else def.replace("; wv", "").replace(Regex("Version/[\\d.]+ "), "").replace(" Mobile", "")
         desktopUa = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) $chrome Safari/537.36"
 
         // Debug builds only: lets Chrome DevTools on a PC (over adb) inspect pages while testing on the TV.
@@ -176,7 +176,11 @@ class BrowserController(private val activity: Activity, private val app: AppStat
                 useWideViewPort = true
                 loadWithOverviewMode = true
                 setSupportMultipleWindows(true)
-                builtInZoomControls = false
+                builtInZoomControls = app.touch
+                if (app.touch) {
+                    allowFileAccess = false
+                    allowContentAccess = false
+                }
                 displayZoomControls = false
                 mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
             }
@@ -288,7 +292,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
         if (focus) webView.requestFocus()
         scheduleIdleHide()
         if (!focus) return
-        if (!app.store.bool(K.TIP_SHOWN)) {
+        if (!app.touch && !app.store.bool(K.TIP_SHOWN)) {
             app.store.put(K.TIP_SHOWN, true)
             app.toast(R.string.toast_tip)
         }
@@ -480,7 +484,7 @@ class BrowserController(private val activity: Activity, private val app: AppStat
         return true
     }
 
-    private fun changeReaderSize(delta: Int) {
+    fun changeReaderSize(delta: Int) {
         val next = ReaderMode.clampSize(readerSize + delta)
         if (next == readerSize) { app.toast(app.s(R.string.reader_size, ReaderMode.sizePercent(next))); return }
         readerSize = next

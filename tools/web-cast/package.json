@@ -1,0 +1,17 @@
+{
+  "name": "web-cast",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node test.mjs",
+    "start": "node local.mjs --open"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "private": true,
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

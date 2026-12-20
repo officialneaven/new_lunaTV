@@ -26,7 +26,7 @@ first, chrome second. The layout is drawn on a **960 × 540 dp** canvas. Most An
 | `Danger` / `Success` | `#FF8A8A` / `#6EE7A8` | Always paired with text or a ✓ mark |
 | Safe area | 48 dp horizontal, 27 dp vertical | ≈ 5 % overscan margin |
 
-Type scale (sp): display 44 · title 28 · body 20 · label 18 · caption 16.
+Type scale (sp): display 40 · title 26 · body 18 · label 16 · caption 15. The two 56 dp toolbar rows use 22 dp icons, an 8 dp gap and 10 dp outer padding. The WebView zoom and 960 × 540 layout are unchanged.
 
 ## Focus
 

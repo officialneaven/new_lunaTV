@@ -434,4 +434,13 @@
     <string name="set_dark_unsupported">Nécessite un moteur web plus récent</string>
     <string name="set_cookies">Masquer les bandeaux cookies</string>
     <string name="set_cookies_d">Masque les demandes de consentement aux cookies sans rien accepter</string>
+    <string name="ph_tabs">Envoyer les onglets · une URL par ligne</string>
+    <string name="ph_tabs_err">Vérifiez les liens et les onglets disponibles (8 au total)</string>
+    <string name="ph_split">Afficher 2 pages côte à côte</string>
+    <string name="tb_mobile">Mobile</string>
+    <string name="hand_ask">Envoyer le lien et la position de lecture de %1$s à %2$s ?</string>
+    <string name="hand_send">Envoyer</string>
+    <string name="hand_sent">Envoyé au mobile</string>
+    <string name="hand_pair">Ouvrez le navigateur mobile et scannez le QR code</string>
+    <string name="hand_unavailable">Ouvrez un onglet normal hors du mode invité</string>
 </resources>

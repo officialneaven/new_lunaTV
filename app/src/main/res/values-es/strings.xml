@@ -434,4 +434,13 @@
     <string name="set_dark_unsupported">Necesita un motor web más reciente</string>
     <string name="set_cookies">Ocultar avisos de cookies</string>
     <string name="set_cookies_d">Oculta los avisos de consentimiento de cookies sin aceptar nada</string>
+    <string name="ph_tabs">Enviar pestañas · una URL por línea</string>
+    <string name="ph_tabs_err">Revisa enlaces y pestañas disponibles (8 en total)</string>
+    <string name="ph_split">Ver 2 páginas lado a lado</string>
+    <string name="tb_mobile">Móvil</string>
+    <string name="hand_ask">¿Enviar enlace y posición de lectura de %1$s a %2$s?</string>
+    <string name="hand_send">Enviar</string>
+    <string name="hand_sent">Enviado al móvil</string>
+    <string name="hand_pair">Abre el navegador móvil y escanea el código QR</string>
+    <string name="hand_unavailable">Abre una pestaña normal fuera del modo invitado</string>
 </resources>

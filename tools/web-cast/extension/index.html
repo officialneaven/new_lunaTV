@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Cast · TV</title><link rel="stylesheet" href="style.css">
+<main>
+<header><svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 10V5Q3 3 6 3H30Q33 3 33 6V24Q33 26 30 26H21M3 15A13 13 0 0 1 16 28M3 21A7 7 0 0 1 10 28"/><circle cx="3" cy="28" r="1"/></svg> Web Cast <small>WI-FI</small></header>
+<section>
+<div class="top"><h1>Đưa web lên TV</h1>
+<p>Mở <b>Luna · Web Cast</b> trên TV. Xem địa chỉ và mã PIN trong <b>Cài đặt → Điện thoại</b>.</p>
+<div class="fields"><label>Địa chỉ TV<input id="host" placeholder="192.168.50.25:8765" spellcheck="false" autocomplete="off"></label>
+<label>Mã PIN<input id="pin" type="password" placeholder="6 chữ số" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+<button id="pair">Kết nối</button></div></div>
+<div id="message" role="status" aria-live="polite">Chỉ kết nối qua Wi-Fi tin cậy. PIN và liên kết được gửi qua HTTP nội bộ.</div>
+<article>
+<div class="row"><h2>Gửi liên kết</h2><button id="select" hidden>Chọn tab đang mở</button></div>
+<div id="list" hidden></div>
+<textarea id="urls" aria-label="Liên kết" placeholder="Dán mỗi liên kết vào một dòng, tối đa 8 trang" spellcheck="false"></textarea>
+<div class="row"><button id="split" disabled>Mở 2 trang cạnh nhau</button><button class="primary" id="send" disabled>Gửi tab ↗</button></div>
+</article>
+<article>
+<div class="row"><h2>Chiếu trực tiếp</h2><span>WebRTC</span></div>
+<p>Chọn một thẻ trình duyệt để TV hiển thị thao tác cuộn, bấm và đổi trang trong thẻ đó. Toàn bộ nội dung đang thấy sẽ được chiếu, không kèm âm thanh.</p>
+<button id="share" class="wide" disabled>Chọn một tab để chiếu</button>
+<button id="stop" class="wide" hidden>Dừng chiếu</button>
+</article>
+</section>
+</main><script src="cast.js"></script></html>

@@ -123,6 +123,21 @@ function run(hash, pin, reply = () => ({ ok: true })) {
   await new Promise(r => setTimeout(r, 30));
   check(d.getElementById('toast').textContent === 'T-ph_fav_err' && d.getElementById('toast').className.includes('err'), 'save failure shows the error toast');
 
+  ({ dom, calls } = await run('', '123456'));
+  d = dom.window.document;
+  d.getElementById('text').value = 'https://example.org\njavascript:x';
+  d.getElementById('sendTabs').click();
+  check(!calls.some(b => b.includes('act=tabs')), 'refuse mixed URL groups');
+  d.getElementById('text').value = 'https://example.org\nhttps://example.net';
+  d.getElementById('sendTabs').click();
+  check(calls.some(b => b.includes('act=tabs') && b.includes('%0A')), 'one request for a group');
+  const ticket = 'a'.repeat(43), session = 'b'.repeat(43);
+  ({ dom, calls } = await run('#pair='+ticket,null,()=>({ok:true,session})));
+  d = dom.window.document;
+  check(calls[0].includes('act=pair') && dom.window.location.hash === '', 'redeem and remove the QR fragment');
+  d.getElementById('text').value = 'https://example.org\nhttps://example.net';
+  d.getElementById('sendSplit').click();
+  check(calls.some(b=>b.includes('act=split') && b.includes(session)), 'split uses the redeemed session');
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
   process.exit(fails ? 1 : 0);
 })();

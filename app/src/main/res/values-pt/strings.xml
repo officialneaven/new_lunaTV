@@ -434,4 +434,13 @@
     <string name="set_dark_unsupported">Precisa de um motor web mais recente</string>
     <string name="set_cookies">Ocultar avisos de cookies</string>
     <string name="set_cookies_d">Oculta os pedidos de consentimento de cookies sem aceitar nada</string>
+    <string name="ph_tabs">Enviar abas · uma URL por linha</string>
+    <string name="ph_tabs_err">Confira os links e as abas disponíveis (8 no total)</string>
+    <string name="ph_split">Abrir 2 páginas lado a lado</string>
+    <string name="tb_mobile">Celular</string>
+    <string name="hand_ask">Enviar link e posição de leitura de %1$s para %2$s?</string>
+    <string name="hand_send">Enviar</string>
+    <string name="hand_sent">Enviado ao celular</string>
+    <string name="hand_pair">Abra o navegador móvel e leia o código QR</string>
+    <string name="hand_unavailable">Abra uma aba normal fora do modo visitante</string>
 </resources>

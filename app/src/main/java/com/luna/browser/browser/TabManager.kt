@@ -173,6 +173,19 @@ class TabManager(private val app: AppState) {
     /** The tab showing [url], or -1. */
     fun indexOfUrl(url: String): Int = tabs.indexOfFirst { !it.isPrivate && it.url == url }
 
+    /** Add a whole group or leave the session intact. Background pages stay frozen. */
+    fun importPages(urls: List<String>): Int? {
+        val added = urls.filter { indexOfUrl(it) == -1 }
+        val reuse = current.isEmpty && current.controller == null && !current.isPrivate && added.isNotEmpty()
+        if (tabs.size + added.size - (if (reuse) 1 else 0) > TabPolicy.MAX_TABS) return null
+        endSplit()
+        if (reuse) {
+            tabs[index] = Tab(added.first())
+        }
+        for (u in added.drop(if (reuse) 1 else 0)) tabs.add(Tab(u))
+        return indexOfUrl(urls.first())
+    }
+
     /** Whether the private session is over (no private tab left): its sign-ins and site data are erased. */
     private fun endPrivateIfNone() {
         if (tabs.any { it.isPrivate }) return

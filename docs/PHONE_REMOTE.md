@@ -1,5 +1,7 @@
 # Phone remote
 
+In the local [Web Cast](WEB_CAST.md) build, the QR uses a 90-second single-use ticket. Scan it in the Android sender or use the camera for the web remote. The Type panel accepts one web link per line and has separate buttons for a group and a two-page split.
+
 Typing with a TV remote is slow, and not every remote has a Menu key. With *Settings → Phone remote* on (the default),
 Luna listens on your home network while it is on screen:
 

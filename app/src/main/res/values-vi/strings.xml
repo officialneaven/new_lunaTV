@@ -231,7 +231,7 @@
     <string name="ph_bad_pin">Sai mã PIN</string>
     <string name="ph_locked">Thử quá nhiều lần. Vui lòng đợi nửa phút.</string>
     <string name="ph_nofield">TV chưa chọn ô nhập liệu nào. Hãy đưa con trỏ vào ô đó và nhấn OK trước.</string>
-    <string name="set_phone_qr">Quét bằng camera điện thoại để mở trang điều khiển đã ghép nối sẵn.</string>
+    <string name="set_phone_qr">Quét bằng Web Cast hoặc camera điện thoại. Mã dùng một lần và đổi sau 90 giây.</string>
     <string name="ph_tab_remote">Điều khiển</string>
     <string name="ph_tab_type">Nhập</string>
     <string name="tb_site">Trang này</string>
@@ -430,4 +430,13 @@
     <string name="set_dark_unsupported">Cần trình duyệt web của TV mới hơn</string>
     <string name="set_cookies">Ẩn thông báo cookie</string>
     <string name="set_cookies_d">Ẩn hộp hỏi đồng ý cookie mà không bấm đồng ý gì cả</string>
+    <string name="ph_tabs">Gửi các tab · mỗi dòng một URL</string>
+    <string name="ph_tabs_err">Kiểm tra liên kết và số tab trống (tối đa 8)</string>
+    <string name="ph_split">Mở 2 trang cạnh nhau</string>
+    <string name="tb_mobile">Điện thoại</string>
+    <string name="hand_ask">Gửi liên kết và vị trí đọc trên %1$s đến %2$s?</string>
+    <string name="hand_send">Gửi</string>
+    <string name="hand_sent">Đã gửi sang điện thoại</string>
+    <string name="hand_pair">Mở trình duyệt điện thoại và ghép nối bằng QR</string>
+    <string name="hand_unavailable">Mở tab thường trong hồ sơ cá nhân</string>
 </resources>

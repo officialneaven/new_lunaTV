@@ -187,8 +187,8 @@ private fun Header(app: AppState) {
         }
     }
     Row(Modifier.fillMaxWidth().padding(horizontal = Dim.SafeH), verticalAlignment = Alignment.CenterVertically) {
-        MoonLogo(Modifier.size(34.dp))
-        Txt("  Luna", T.title.copy(fontSize = 26.sp, fontWeight = FontWeight.Bold))
+        MoonLogo(Modifier.size(30.dp))
+        Txt("  Luna", T.title.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold))
         Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (app.store.profiles.size > 1 || app.store.isGuest) ProfileChip(app, Modifier.rememberFocus(app, "home", "nav:profile"))
@@ -198,19 +198,19 @@ private fun Header(app: AppState) {
             TvButton(stringResource(R.string.nav_history), { app.navigate(Screen.History) }, Modifier.rememberFocus(app, "home", "nav:history"), Icons.Rounded.History, container = Glass)
             TvButton(stringResource(R.string.nav_favorites), { app.navigate(Screen.Favorites) }, Modifier.rememberFocus(app, "home", "nav:fav"), Icons.Rounded.Star, container = Glass)
             TvButton(stringResource(R.string.nav_settings), { app.navigate(Screen.Settings) }, Modifier.rememberFocus(app, "home", "nav:settings"), Icons.Rounded.Settings, container = Glass)
-            Txt(now, T.title.copy(fontSize = 26.sp, fontWeight = FontWeight.Light), Modifier.padding(start = 14.dp))
+            Txt(now, T.title.copy(fontSize = 24.sp, fontWeight = FontWeight.Light), Modifier.padding(start = 14.dp))
         }
     }
 }
 
 @Composable
 private fun HeroInfo(app: AppState, hero: () -> MediaItem?, online: Boolean) {
-    Box(Modifier.fillMaxWidth().height(132.dp).padding(horizontal = Dim.SafeH), contentAlignment = Alignment.BottomStart) {
+    Box(Modifier.fillMaxWidth().height(120.dp).padding(horizontal = Dim.SafeH), contentAlignment = Alignment.BottomStart) {
         LightCrossfade(hero(), ms(220)) { h ->
             Column(Modifier.width(640.dp)) {
                 if (h == null) {
                     val who = if (app.store.profiles.size > 1 && !app.store.isGuest) ", " + app.profileLabel(app.store.currentProfile) else ""
-                    Txt(greeting(app) + who, T.display.copy(fontSize = 42.sp), maxLines = 1)
+                    Txt(greeting(app) + who, T.display.copy(fontSize = 38.sp), maxLines = 1)
                     if (!online) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.WifiOff, null, tint = Danger, modifier = Modifier.size(22.dp))
@@ -219,14 +219,14 @@ private fun HeroInfo(app: AppState, hero: () -> MediaItem?, online: Boolean) {
                     } else {
                         val upd = app.updateAvailable
                         val oldEngine = com.luna.browser.data.WebViewCheck.needsAttention(app.webViewLevel)
-                        if (upd != null) Txt(stringResource(R.string.upd_home, upd), T.body.copy(fontSize = 22.sp), color = Accent)
-                        else if (oldEngine) Txt(stringResource(R.string.web_home), T.body.copy(fontSize = 22.sp), color = Danger)
-                        else if (app.tabs.current.isPrivate) Txt(stringResource(R.string.priv_hint), T.body.copy(fontSize = 22.sp), color = Accent)
-                        else if (app.store.isGuest) Txt(stringResource(R.string.prof_guest_hint), T.body.copy(fontSize = 22.sp), color = Accent)
-                        else Txt(stringResource(R.string.home_prompt), T.body.copy(fontSize = 22.sp), color = TextSecondary)
+                        if (upd != null) Txt(stringResource(R.string.upd_home, upd), T.body.copy(fontSize = 20.sp), color = Accent)
+                        else if (oldEngine) Txt(stringResource(R.string.web_home), T.body.copy(fontSize = 20.sp), color = Danger)
+                        else if (app.tabs.current.isPrivate) Txt(stringResource(R.string.priv_hint), T.body.copy(fontSize = 20.sp), color = Accent)
+                        else if (app.store.isGuest) Txt(stringResource(R.string.prof_guest_hint), T.body.copy(fontSize = 20.sp), color = Accent)
+                        else Txt(stringResource(R.string.home_prompt), T.body.copy(fontSize = 20.sp), color = TextSecondary)
                     }
                 } else {
-                    Txt(h.title, T.display.copy(fontSize = 38.sp), maxLines = 1)
+                    Txt(h.title, T.display.copy(fontSize = 34.sp), maxLines = 1)
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Pill(h.subtitle)
@@ -248,7 +248,7 @@ private fun SearchRow(app: AppState, searchFr: FocusRequester, firstCardFr: Focu
     ) {
         FocusSurface(
             onClick = { app.openAddress() },
-            modifier = Modifier.width(if (app.voiceAvailable) 430.dp else 560.dp).height(58.dp)
+            modifier = Modifier.width(if (app.voiceAvailable) 430.dp else 560.dp).height(50.dp)
                 .rememberFocus(app, "home", "search")
                 .focusRequester(searchFr)
                 .focusProperties { down = firstCardFr }
@@ -258,20 +258,20 @@ private fun SearchRow(app: AppState, searchFr: FocusRequester, firstCardFr: Focu
             focusScale = 1.03f,
         ) {
             Row(Modifier.padding(horizontal = 24.dp).align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Search, null, tint = Accent, modifier = Modifier.size(28.dp))
+                Icon(Icons.Rounded.Search, null, tint = Accent, modifier = Modifier.size(24.dp))
                 Txt("  " + stringResource(R.string.home_search_hint), T.body, color = TextSecondary)
             }
         }
         if (app.voiceAvailable) {
             TvButton(
                 stringResource(R.string.home_voice), { app.startVoice() },
-                Modifier.height(58.dp).focusProperties { down = firstCardFr }.onFocusChanged { if (it.isFocused) onFocus() },
+                Modifier.height(50.dp).focusProperties { down = firstCardFr }.onFocusChanged { if (it.isFocused) onFocus() },
                 Icons.Rounded.Mic, container = Glass,
             )
         }
         TvButton(
             stringResource(R.string.priv_btn), { app.newPrivateTab() },
-            Modifier.height(58.dp).rememberFocus(app, "home", "search:private").focusProperties { down = firstCardFr }.onFocusChanged { if (it.isFocused) onFocus() },
+            Modifier.height(50.dp).rememberFocus(app, "home", "search:private").focusProperties { down = firstCardFr }.onFocusChanged { if (it.isFocused) onFocus() },
             Icons.Rounded.VisibilityOff, container = Glass,
         )
     }

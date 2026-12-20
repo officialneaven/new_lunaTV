@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Web Cast · TV",
+  "version": "1.0.0",
+  "description": "Select web tabs to open on your TV or share one live over your LAN.",
+  "action": { "default_title": "Web Cast" },
+  "background": { "service_worker": "open.js" },
+  "optional_permissions": ["tabs"],
+  "optional_host_permissions": ["http://*/*"]
+}

@@ -5,6 +5,7 @@ plugins {
 }
 
 android {
+    sourceSets["main"].java.srcDir("../shared")
     namespace = "com.luna.browser"
     compileSdk = 36
 
@@ -12,7 +13,7 @@ android {
         applicationId = "com.luna.browser"
         minSdk = 26
         targetSdk = 34
-        versionCode = 20
+        versionCode = 21
         versionName = "0.10.3"
     }
 
@@ -42,11 +43,11 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("dev")
+            signingConfig = signingConfigs.getByName("debug")
             // A separate app id, so a debug build installs NEXT TO the release app (own data, own launcher
-            // icon "Luna (debug)") instead of fighting it over the signing key.
+            // icon "Luna · Web Cast") instead of fighting it over the signing key.
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
+            versionNameSuffix = "-webcast.3"
         }
         release {
             isMinifyEnabled = true
@@ -69,6 +70,7 @@ kotlin {
 }
 
 dependencies {
+    implementation("io.github.webrtc-sdk:android:150.7871.10")
     val bom = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(bom)
     implementation("androidx.compose.ui:ui")

@@ -430,4 +430,13 @@
     <string name="set_dark_unsupported">新しいウェブエンジンが必要です</string>
     <string name="set_cookies">Cookie バナーを隠す</string>
     <string name="set_cookies_d">何も同意せずに Cookie の同意画面を隠します</string>
+    <string name="ph_tabs">タブを送信 · 1 行に 1 URL</string>
+    <string name="ph_tabs_err">リンクと空きタブを確認してください（最大 8）</string>
+    <string name="ph_split">2 ページを並べて表示</string>
+    <string name="tb_mobile">スマホ</string>
+    <string name="hand_ask">%1$s のリンクと閲覧位置を %2$s に送りますか？</string>
+    <string name="hand_send">送信</string>
+    <string name="hand_sent">スマホに送信しました</string>
+    <string name="hand_pair">スマホのブラウザで QR コードを読み取ってください</string>
+    <string name="hand_unavailable">ゲスト以外の通常タブを開いてください</string>
 </resources>

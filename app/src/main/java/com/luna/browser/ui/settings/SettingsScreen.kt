@@ -132,7 +132,20 @@ fun SettingsScreen(app: AppState) {
                     .verticalScroll(rememberScrollState()).padding(20.dp),
             ) {
                 Txt(stringResource(categories[selected].name), T.title, Modifier.padding(start = 6.dp, bottom = 14.dp))
-                val rows = rows(selected, app)
+                var ticket by remember { androidx.compose.runtime.mutableStateOf("") }
+                val visible = selected == PHONE && app.foreground && app.store.bool(K.PHONE) && app.remote.port != 0
+                LaunchedEffect(visible, app.store.str(K.PHONE_PIN)) {
+                    if (visible) try {
+                        while (true) {
+                            if (!app.remote.pairing.current(ticket)) ticket = app.remote.pairing.issue()
+                            kotlinx.coroutines.delay(500)
+                        }
+                    } finally {
+                        app.remote.pairing.hide()
+                        ticket = ""
+                    }
+                }
+                val rows = rows(selected, app, ticket)
                 var confirming by remember(selected) { mutableStateOf<String?>(null) }
                 val scope = rememberCoroutineScope()
                 val onText = stringResource(R.string.set_on)
@@ -282,7 +295,7 @@ private fun updateRows(app: AppState): List<SRow> {
     )
 }
 
-private fun rows(category: Int, app: AppState): List<SRow> {
+private fun rows(category: Int, app: AppState, ticket: String): List<SRow> {
     val s = app.store
     return when (category) {
         0 -> {
@@ -349,12 +362,12 @@ private fun rows(category: Int, app: AppState): List<SRow> {
             val address = app.phoneAddress()
             listOfNotNull(
                 Toggle(K.PHONE, app.s(R.string.set_phone), app.s(R.string.set_phone_d)),
-                // The PIN rides in the #fragment: it never reaches the server log and the page strips it.
-                address?.let { Qr("$it/#pin=${s.str(K.PHONE_PIN)}", app.s(R.string.set_phone_qr)) },
+                // Only a short-lived, single-use pairing ticket is visible to the camera.
+                address?.takeIf { ticket.isNotEmpty() }?.let { Qr("$it/#pair=$ticket", app.s(R.string.set_phone_qr)) },
                 Info(app.s(R.string.set_phone_addr), address ?: app.s(R.string.set_phone_none)),
                 Info(app.s(R.string.set_phone_pin), s.str(K.PHONE_PIN)),
                 Action(app.s(R.string.set_phone_newpin), app.s(R.string.set_phone_newpin_d)) {
-                    s.newPin(); app.toast(R.string.toast_pin_changed)
+                    app.remote.pairing.clear(); app.remote.handoff.clear(); s.newPin(); app.toast(R.string.toast_pin_changed)
                 },
             )
         }

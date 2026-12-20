@@ -445,11 +445,13 @@ fun MediaCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showTitle: Boolean = true,
+    compact: Boolean = false,
+    fallbackIcon: (@Composable () -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     // Dp.Unspecified: the card fills the cell it is placed in (History grid).
     val fixed = width != Dp.Unspecified
-    val iconSize = if (fixed) width * 0.22f else 44.dp
+    val iconSize = if (compact) 30.dp else if (fixed) width * 0.22f else 44.dp
     Column(if (fixed) Modifier.width(width) else Modifier.fillMaxWidth()) {
         FocusSurface(
             onClick = onClick,
@@ -473,11 +475,15 @@ fun MediaCard(
                     }
                 }
             } else {
-                Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(item.brand.first), Color(item.brand.second)))))
+                val brand = Brush.linearGradient(listOf(Color(item.brand.first), Color(item.brand.second)))
+                Box(Modifier.fillMaxSize().background(brand))
+                if (compact) Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(
+                    Color(0x550C0C18), Color(0xBF0C0C18)))))
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                    SiteIcon(item.title, item.icon, iconSize)
-                    Spacer(Modifier.height(8.dp))
-                    Txt(item.title, T.body.copy(fontWeight = FontWeight.Bold, color = Color.White), color = Color.White)
+                    if (item.icon == null && fallbackIcon != null) fallbackIcon() else SiteIcon(item.title, item.icon, iconSize)
+                    Spacer(Modifier.height(if (compact) 4.dp else 8.dp))
+                    Txt(item.title, T.body.copy(fontSize = if (compact) 15.sp else T.body.fontSize,
+                        fontWeight = FontWeight.Bold, color = Color.White), color = Color.White)
                 }
             }
         }

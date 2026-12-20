@@ -224,7 +224,7 @@ fun searchEnginesFor(lang: String): List<String> =
     }
 
 /** Persistent, Compose-observable app data: settings, favorites, history, artwork. */
-class Store(ctx: Context) {
+class Store(ctx: Context, touch: Boolean = false) {
     private val sp = ctx.getSharedPreferences("luna", Context.MODE_PRIVATE)
     val thumbsDir = File(ctx.filesDir, "thumbs").apply { mkdirs() }
     val iconsDir = File(ctx.filesDir, "icons").apply { mkdirs() }
@@ -237,17 +237,17 @@ class Store(ctx: Context) {
         K.ENGINE to "Google", K.LAUNCH to "home",
         K.SHOW_CONTINUE to "true", K.SHOW_RECENT to "true",
         K.CURSOR_SPEED to "3", K.CURSOR_START to "true", K.SNAP to "true",
-        K.DESKTOP to "true", K.ZOOM to "125",
+        K.DESKTOP to (!touch).toString(), K.ZOOM to if (touch) "100" else "125",
         K.ADBLOCK to "true", K.BLOCK_POPUPS to "true",
         K.SEEK_STEP to "10", K.THIRD_PARTY to "true",
         // Entry-level TVs start with the light settings; everything can be switched back on in Settings.
-        K.THEME to "luna", K.GLASS to "false", K.REDUCE_MOTION to lowEnd.toString(), K.ANIMATED_BG to (!lowEnd).toString(),
+        K.THEME to "night", K.GLASS to "true", K.REDUCE_MOTION to lowEnd.toString(), K.ANIMATED_BG to (!lowEnd).toString(),
         K.TIP_SHOWN to "false", K.LANGUAGE to "auto",
         K.PHONE to "true", K.PHONE_PIN to "",
         K.TILE_SIZE to TileSize.LARGE, K.HISTORY_VIEW to "list",
         K.UPDATE_CHECK to "true", K.UPDATE_LAST to "0", K.UPDATE_LATEST to "", K.UPDATE_URL to "",
         K.PROFILE to ProfileRules.DEFAULT, K.ASK_PROFILE to "false", K.READER_SIZE to "1",
-        K.DARK_PAGES to "false", K.COOKIE_BANNERS to "true",
+        K.DARK_PAGES to "true", K.COOKIE_BANNERS to "true",
     )
 
     val settings = mutableStateMapOf<String, String>().apply {

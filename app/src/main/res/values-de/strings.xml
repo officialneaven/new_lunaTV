@@ -434,4 +434,13 @@
     <string name="set_dark_unsupported">Braucht eine neuere Web-Engine</string>
     <string name="set_cookies">Cookie-Hinweise ausblenden</string>
     <string name="set_cookies_d">Blendet Cookie-Einwilligungen aus, ohne etwas zu akzeptieren</string>
+    <string name="ph_tabs">Tabs senden · eine URL pro Zeile</string>
+    <string name="ph_tabs_err">Links und freie Tabs prüfen (maximal 8)</string>
+    <string name="ph_split">2 Seiten nebeneinander öffnen</string>
+    <string name="tb_mobile">Handy</string>
+    <string name="hand_ask">Link und Leseposition von %1$s an %2$s senden?</string>
+    <string name="hand_send">Senden</string>
+    <string name="hand_sent">An Handy gesendet</string>
+    <string name="hand_pair">Mobilen Browser öffnen und QR-Code scannen</string>
+    <string name="hand_unavailable">Normalen Tab außerhalb des Gastmodus öffnen</string>
 </resources>

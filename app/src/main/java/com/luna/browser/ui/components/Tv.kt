@@ -149,16 +149,16 @@ fun TvButton(
 ) {
     FocusSurface(
         onClick = onClick,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.height(48.dp),
         shape = RoundedCornerShape(26.dp),
         container = if (primary) Accent.copy(alpha = 0.22f) else container,
     ) {
         Row(
-            Modifier.padding(horizontal = 22.dp).align(Alignment.Center),
+            Modifier.padding(horizontal = 18.dp).align(Alignment.Center),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (icon != null) Icon(icon, null, tint = if (primary) Accent else TextPrimary, modifier = Modifier.size(24.dp))
+            if (icon != null) Icon(icon, null, tint = if (primary) Accent else TextPrimary, modifier = Modifier.size(22.dp))
             Txt(label, T.label)
         }
     }
@@ -176,14 +176,14 @@ fun IconLabelButton(
 ) {
     FocusSurface(
         onClick = { if (enabled) onClick() },
-        modifier = modifier.width(78.dp).height(66.dp),
+        modifier = modifier.width(76.dp).height(56.dp),
         shape = RoundedCornerShape(14.dp),
         container = if (highlighted) Accent.copy(alpha = 0.2f) else Surface,
         focusScale = 1.08f,
     ) {
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, null, tint = if (!enabled) TextSecondary.copy(alpha = .5f) else if (highlighted) Accent else TextPrimary, modifier = Modifier.size(26.dp))
-            Txt(label, T.caption.copy(fontSize = 15.sp), color = if (enabled) TextPrimary else TextSecondary.copy(alpha = .5f))
+            Icon(icon, null, tint = if (!enabled) TextSecondary.copy(alpha = .5f) else if (highlighted) Accent else TextPrimary, modifier = Modifier.size(22.dp))
+            Txt(label, T.caption.copy(fontSize = 14.sp), color = if (enabled) TextPrimary else TextSecondary.copy(alpha = .5f))
         }
     }
 }
@@ -203,7 +203,7 @@ fun SettingRow(
     onClick: () -> Unit,
 ) {
     FocusSurface(onClick, modifier.fillMaxWidth().heightIn(min = Dim.RowHeight), container = Glass, focusScale = 1.02f) {
-        Row(Modifier.padding(horizontal = 22.dp, vertical = 12.dp).align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp).align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Txt(title, T.body)
                 Txt(desc, T.caption, maxLines = 2)

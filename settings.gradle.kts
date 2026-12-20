@@ -10,7 +10,15 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://jitpack.io") {
+            content {
+                includeModule("com.github.MuntashirAkon", "libadb-android")
+                includeGroup("com.github.MuntashirAkon.spake2-java")
+            }
+        }
     }
 }
 rootProject.name = "luna-browser"
 include(":app")
+include(":sender")
+include(":lunaCore")

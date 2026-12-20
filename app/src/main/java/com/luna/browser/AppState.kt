@@ -44,8 +44,12 @@ private val REMOTE_KEYS = mapOf(
 )
 
 /** Single source of truth for navigation, shared services and global key handling. */
-class AppState(val activity: Activity) {
-    val store = Store(activity)
+class AppState(
+    val activity: Activity,
+    val touchWebView: ((Activity) -> android.webkit.WebView)? = null,
+) {
+    val touch = touchWebView != null
+    val store = Store(activity, touch)
     val ads = AdBlocker(activity)
     val tabs = TabManager(this)
 
@@ -80,6 +84,7 @@ class AppState(val activity: Activity) {
     // ---- Phone remote ----
     /** True while Luna is on screen: the phone remote only listens then. */
     var foreground by mutableStateOf(false)
+    val display = com.luna.browser.remote.CastDisplay(activity)
 
     val remote = PhoneRemote(
         pin = { store.str(K.PHONE_PIN) },
@@ -87,6 +92,8 @@ class AppState(val activity: Activity) {
             mapOf(
                 "ph_title" to s(R.string.ph_title), "ph_pin" to s(R.string.ph_pin), "ph_pair" to s(R.string.ph_pair),
                 "ph_hint" to s(R.string.ph_hint), "ph_open" to s(R.string.ph_open), "ph_search" to s(R.string.ph_search),
+                "ph_tabs" to s(R.string.ph_tabs), "ph_tabs_err" to s(R.string.ph_tabs_err),
+                "ph_split" to s(R.string.ph_split),
                 "ph_type" to s(R.string.ph_type), "ph_enter" to s(R.string.ph_enter), "ph_sent" to s(R.string.ph_sent),
                 "ph_bad_pin" to s(R.string.ph_bad_pin), "ph_locked" to s(R.string.ph_locked), "ph_nofield" to s(R.string.ph_nofield),
                 "ph_tab_remote" to s(R.string.ph_tab_remote), "ph_tab_type" to s(R.string.ph_tab_type),
@@ -100,6 +107,11 @@ class AppState(val activity: Activity) {
         },
         perform = { action, text, done -> main.post { performRemote(action, text, done) } },
         favorites = { store.favoritesJson },
+        askForPage = { peer -> main.post { sendToMobile(peer) } },
+        receive = { offer, reply -> main.post {
+            if (!foreground || locked || !store.bool(K.PHONE) || activity.isFinishing) reply(null)
+            else display.start(offer, reply)
+        } },
     )
 
     /** The pre-filled GitHub report address for the page at [url] (shown as a QR code), or null for non-web pages. */
@@ -191,10 +203,89 @@ class AppState(val activity: Activity) {
         return addressCache.second?.let { "http://$it:$port" }
     }
 
+    private var handoffPrompt: android.app.AlertDialog? = null
+    fun closeHandoff() {
+        handoffPrompt?.dismiss()
+        handoffPrompt = null
+    }
+    private fun showHandoff(dialog: android.app.AlertDialog) {
+        handoffPrompt = dialog
+        dialog.setOnDismissListener { if (handoffPrompt === dialog) handoffPrompt = null }
+        dialog.show()
+        dialog.getButton(android.app.AlertDialog.BUTTON_NEGATIVE)?.requestFocus()
+        main.postDelayed({ if (handoffPrompt === dialog) closeHandoff() }, 20000)
+    }
+
+    /** Share only the focused web pane, with explicit approval on the TV. */
+    fun sendToMobile(requester: com.luna.browser.remote.Handoff.Peer? = null) {
+        if (handoffPrompt != null || locked || !foreground || display.active || activity.isFinishing) return
+        fun available() = foreground && !locked && !display.active && store.bool(K.PHONE) &&
+            screen == Screen.Browser && !tabs.current.isPrivate && !store.isGuest
+        if (!available()) { toast(R.string.hand_unavailable); return }
+        val tab = tabs.current
+        val view = browser.webView
+        val url = view.url ?: return toast(R.string.hand_unavailable)
+        if (dev.local.cast.Session.pages(url)?.singleOrNull() != url || view.progress < 80) {
+            toast(R.string.hand_unavailable); return
+        }
+        val peers = remote.handoff.recipients()
+        if (peers.isEmpty()) { toast(R.string.hand_pair); return }
+        if (requester == null && peers.size > 1) {
+            showHandoff(android.app.AlertDialog.Builder(activity)
+                .setTitle(s(R.string.tb_mobile))
+                .setItems(peers.map { it.address }.toTypedArray()) { _, index ->
+                    closeHandoff()
+                    sendToMobile(peers[index])
+                }.setNegativeButton(s(R.string.addr_cancel), null).create())
+            return
+        }
+        val peer = requester ?: peers.single()
+        if (peer !in peers) return
+        fun unchanged() = available() && tabs.current === tab && tab.controller?.webView === view && view.url == url
+        showHandoff(android.app.AlertDialog.Builder(activity)
+            .setTitle(s(R.string.tb_mobile))
+            .setMessage(s(R.string.hand_ask, hostOf(url), peer.address))
+            .setNegativeButton(s(R.string.addr_cancel), null)
+            .setPositiveButton(s(R.string.hand_send)) { _,_ ->
+                if (!unchanged()) return@setPositiveButton
+                view.evaluateJavascript(
+                    "Math.round(10000*window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))"
+                ) { raw ->
+                    val offset = raw?.toIntOrNull()?.coerceIn(0,10000) ?: 0
+                    if (unchanged()) toast(if (remote.handoff.send(peer, "$offset\n$url")) R.string.hand_sent else R.string.hand_pair)
+                }
+            }.create())
+    }
+
     private fun performRemote(action: RemoteAction, text: String, done: (Boolean) -> Unit) {
+        if (handoffPrompt != null && action != RemoteAction.Ping) return done(false)
+        if (display.active && action != RemoteAction.Ping) return done(false)
         if (locked && action != RemoteAction.Ping) return done(false)    // the PIN picker is showing: the phone can't open anything
         when (action) {
             RemoteAction.Ping -> done(true)
+            RemoteAction.Tabs, RemoteAction.Split -> {
+                if (!foreground || !store.bool(K.PHONE) || tabs.current.isPrivate) return done(false)
+                val urls = text.lines()
+                val first = tabs.importPages(urls) ?: return done(false)
+                addressOpen = false
+                findOpen = false
+                if (action == RemoteAction.Split) {
+                    tabs.select(first)
+                    tabs.startSplit(tabs.indexOfUrl(urls.last()))
+                }
+                openTab(first)
+                done(true)
+            }
+            RemoteAction.Position -> {
+                val (url, percent) = dev.local.cast.Session.position(text) ?: return done(false)
+                if (!foreground || !store.bool(K.PHONE) || screen != Screen.Browser) return done(false)
+                val tab = listOfNotNull(tabs.current, tabs.partnerIndex()?.let { tabs.tabs[it] })
+                    .find { !it.isPrivate && it.url == url } ?: return done(false)
+                val view = tab.controller?.webView ?: return done(false)
+                if (view.url != url || view.progress < 80) return done(false)
+                view.evaluateJavascript("window.scrollTo(0,Math.max(0,document.documentElement.scrollHeight-innerHeight)*$percent/10000)", null)
+                done(true)
+            }
             RemoteAction.Open, RemoteAction.Search -> {
                 val url = if (action == RemoteAction.Search) store.searchUrl(text) else store.resolve(text)
                 // Only web pages: no file://, intent:// and the like, even with the right PIN.
@@ -314,8 +405,8 @@ class AppState(val activity: Activity) {
 
     init {
         scope.launch {
-            snapshotFlow { foreground && store.bool(K.PHONE) }.distinctUntilChanged().collect { on ->
-                if (on) remote.start() else remote.stop()
+            snapshotFlow { !touch && foreground && store.bool(K.PHONE) }.distinctUntilChanged().collect { on ->
+                if (on) remote.start() else { display.stop(); remote.stop() }
             }
         }
         // Filter lists refresh in the background (first run, then daily) — but not during start-up,
@@ -327,7 +418,7 @@ class AppState(val activity: Activity) {
         // A daily "is there a newer Luna?" check, a little after the filter lists.
         scope.launch {
             kotlinx.coroutines.delay(45_000)
-            if (updateDue()) checkUpdate()
+            if (!touch && updateDue()) checkUpdate()
         }
         // Load the WebView (Chromium) provider off the UI thread, so opening the first page later
         // doesn't freeze the home screen. getDefaultUserAgent() is documented as thread-safe.
@@ -562,6 +653,8 @@ class AppState(val activity: Activity) {
      * favourites, positions and tabs are loaded, and Home opens. Leaving the guest erases its data and web sign-ins.
      */
     fun switchProfile(id: String) {
+        remote.handoff.clear()
+        closeHandoff()
         locked = false
         if (id == store.profileId) { goHome(); return }
         val leavingGuest = store.isGuest
@@ -640,6 +733,7 @@ class AppState(val activity: Activity) {
     }
 
     fun destroy() {
+        closeHandoff()
         remote.stop()
         netCallback?.let { runCatching { activity.getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(it) } }
         tabs.destroyAll()

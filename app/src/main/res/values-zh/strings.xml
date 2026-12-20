@@ -430,4 +430,13 @@
     <string name="set_dark_unsupported">需要更新的网页引擎</string>
     <string name="set_cookies">隐藏 Cookie 横幅</string>
     <string name="set_cookies_d">隐藏 Cookie 同意弹窗，不接受任何内容</string>
+    <string name="ph_tabs">发送标签页 · 每行一个网址</string>
+    <string name="ph_tabs_err">请检查网址和剩余标签页数量（最多 8 个）</string>
+    <string name="ph_split">并排打开两个页面</string>
+    <string name="tb_mobile">手机</string>
+    <string name="hand_ask">将 %1$s 的链接和阅读位置发送到 %2$s？</string>
+    <string name="hand_send">发送</string>
+    <string name="hand_sent">已发送到手机</string>
+    <string name="hand_pair">请在手机浏览器中扫码配对</string>
+    <string name="hand_unavailable">请在非访客模式下打开普通标签页</string>
 </resources>
